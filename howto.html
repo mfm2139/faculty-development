@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="brand.css">
+
+<style>
+  :root {
+    --text: "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk Text", Archivo,
+            "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --display: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", Archivo,
+               "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .masthead h1, h2 { font-weight: 600; letter-spacing: -0.015em; }
+  .masthead h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.04; }
+  .runhead { align-items: center; }
+  .logo { display: block; line-height: 0; }
+  .logo img { display: block; height: 2rem; width: auto; }
+  .logo .logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .logo .logo-light { display: none; }
+    :root:not([data-theme="light"]) .logo .logo-dark { display: block; }
+  }
+  :root[data-theme="dark"] .logo .logo-light { display: none; }
+  :root[data-theme="dark"] .logo .logo-dark { display: block; }
+
+  .runhead .themewrap { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
+  .themetoggle { font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--muted); background: none; cursor: pointer;
+    border: 1px solid var(--rule); padding: 0.1875rem 0.5rem; }
+  .themetoggle:hover { color: var(--link); border-color: var(--tint-line); }
+  .themetoggle:focus-visible { outline: 2px solid var(--cbs-blue); outline-offset: 2px; }
+
+  .piece { border-bottom: 1px solid var(--rule); }
+  .piece summary {
+    display: grid; grid-template-columns: 3.25rem minmax(0,1fr); gap: 0.25rem 0.75rem;
+    padding: 1.125rem 0; cursor: pointer; list-style: none;
+  }
+  .piece summary::-webkit-details-marker { display: none; }
+  .piece summary:hover .ptitle { text-decoration: underline; text-underline-offset: 3px; }
+  .pid { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--link);
+         font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
+  .ptitle { font-family: var(--display); font-size: 1.1875rem; font-weight: 600;
+            letter-spacing: -0.01em; line-height: 1.2; }
+  .pone { grid-column: 2; font-size: 14px; color: var(--ink-soft); margin-top: 0.125rem; }
+  .tags { grid-column: 2; display: flex; gap: 0.3125rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .tg { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+        color: var(--muted); border: 1px solid var(--rule); padding: 0.0625rem 0.375rem; }
+  .tg.lvl { color: var(--link); border-color: var(--tint-line); background: var(--tint); }
+  .tg.ext { color: var(--muted); border-style: dashed; }
+  .tg.warn { color: var(--white); background: var(--cool-gray-90); border-color: var(--cool-gray-90); }
+  .piece .body { padding: 0 0 1.75rem 4rem; max-width: 60rem; }
+  .piece .when { margin: 0 0 1.25rem; font-size: 14px; color: var(--ink-soft); max-width: 66ch; }
+  .piece h4 { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+              color: var(--muted); margin: 0 0 0.5rem; }
+  .steps { margin: 0 0 1.25rem; padding-left: 1.125rem; font-size: 14px; color: var(--ink-soft); }
+  .steps li { margin-bottom: 0.4375rem; }
+  .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem,1fr)); gap: 1.5rem;
+            margin-top: 1.25rem; }
+  .twocol ul { margin: 0; padding-left: 1.125rem; font-size: 14px; color: var(--ink-soft); }
+  .twocol li { margin-bottom: 0.375rem; }
+
+  .prompt { background: var(--invert-ground); padding: 1rem 1.125rem; margin: 0 0 0.5rem; }
+  .prompt .plabel { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+                    text-transform: uppercase; color: var(--cbs-blue); margin-bottom: 0.5rem; }
+  .prompt pre { margin: 0; font-family: ui-monospace, "SF Mono", Menlo, monospace;
+                font-size: 12.5px; line-height: 1.5; color: var(--invert-soft);
+                white-space: pre-wrap; }
+  .prompt.cmd { margin-top: 0.75rem; }
+  .figwrap { background: var(--invert-ground); padding: 0.75rem 1rem; margin-bottom: 1.25rem; }
+  .fig { width: 100%; height: auto; display: block; }
+  .ba { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem,1fr)); gap: 1rem;
+        margin-bottom: 1.25rem; }
+  .bapanel { border: 1px solid var(--rule); padding: 0.875rem 1rem; background: var(--surface); }
+  .bapanel.after { border-color: var(--mark); background: var(--tint); }
+  .balabel { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+             text-transform: uppercase; color: var(--muted); margin-bottom: 0.375rem; }
+  .bapanel.after .balabel { color: var(--link); }
+  .bapanel p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  .figcheck { border-left: 3px solid var(--mark); background: var(--tint); padding: 0.875rem 1rem;
+              margin-bottom: 1.25rem; }
+  .figcheck ul { margin: 0; padding-left: 1.125rem; font-size: 13px; color: var(--ink-soft); }
+  .shot { margin-top: 1.25rem; border: 1px dashed var(--rule); color: var(--muted);
+          font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+          padding: 2rem 1rem; text-align: center; }
+  .nolink { font-size: 13px; color: var(--muted); border-left: 3px solid var(--rule);
+            padding-left: 0.875rem; margin: 0; }
+  .golink { font-size: 14px; margin: 0; border-left: 3px solid var(--mark);
+            padding-left: 0.875rem; }
+  .golink a { color: var(--link); font-weight: 600; text-decoration: none; }
+  .golink a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .piece[data-hidden] { display: none; }
+  @media (max-width: 52rem) {
+    .piece summary { grid-template-columns: 1fr; }
+    .pone, .tags { grid-column: 1; }
+    .piece .body { padding-left: 0; }
+  }
+</style>
+
+<script>
+(function () {
+  // Absent data-theme means follow the reader's system setting, which is the default.
+  // "light" and "dark" are explicit overrides the toggle writes.
+  try {
+    var t = localStorage.getItem('howto-theme');
+    if (t === 'light' || t === 'dark') {
+      document.documentElement.setAttribute('data-theme', t);
+    }
+  } catch (err) {}
+})();
+</script>
+
+</head>
+<body>
+<div class="draft"><div class="wrap"><p class="label">Draft</p>
+<p>Written pieces are real and usable. Videos are not made yet, and one piece is waiting on sign-off.</p></div></div>
+
+<header class="masthead"><div class="wrap"><div class="runhead">
+<span class="logo"><img class="logo-light" src="cbs-logo.png" width="1200" height="131" alt="Columbia Business School">
+<img class="logo-dark" src="cbs-logo-inverse.png" width="1200" height="131" alt="" aria-hidden="true"></span>
+<span class="themewrap"><p class="label">How to</p><button type="button" class="themetoggle" id="themetoggle" aria-label="Switch colour theme">Theme</button></span></div>
+<h1>How to</h1></div></header>
+
+<section><div class="wrap"><div class="sechead">
+<p class="label">Start here</p>
+<h2><span class="dash">&mdash;</span>Written, so you can keep it open while you work</h2>
+<p class="sectionnote">Every piece has the steps and the actual prompt, not a description of a
+prompt. Where a vendor already explains something well, we link theirs rather than making our
+own. Where something has to be watched rather than read, it is marked for filming.</p></div>
+<div class="fgroup" role="group" aria-label="Filter by area">
+<p class="label">Area</p>
+<button type="button" data-f="AI foundations" aria-pressed="false">AI foundations</button>
+<button type="button" data-f="Setting up" aria-pressed="false">Setting up</button>
+<button type="button" data-f="Research" aria-pressed="false">Research</button>
+<button type="button" data-f="Teaching" aria-pressed="false">Teaching</button>
+<button type="button" data-f="Career" aria-pressed="false">Career</button>
+<button type="button" data-f="Admin and email" aria-pressed="false">Admin and email</button>
+<button type="button" data-f="all" aria-pressed="true">All</button>
+</div>
+<div class="catalog" id="list">
+<details class="piece" data-area="AI foundations">
+  <summary><span class="pid">F-02</span><span class="ptitle">Chat versus code</span><span class="pone">The same model in a chat window and with access to your files are not the same tool. Most of the value is in the second one.</span><span class="tags"><span class="tg">AI foundations</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Read this before deciding whether you have already seen what this does. If your whole experience is pasting text into a chat box, you have seen roughly a tenth of it.</p>
+    <div class="figwrap"><svg viewBox="0 0 680 96" class="fig" aria-hidden="true"><rect x="0" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="12" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">01</text><text x="12" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">In the chat box</text><path d="M156 48 L170 48" stroke="#009BDB" stroke-width="2"/><path d="M164 44 l6 4 -6 4" fill="#009BDB"/><rect x="176" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="188" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">02</text><text x="188" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">It sees only pastes</text><path d="M332 48 L346 48" stroke="#009BDB" stroke-width="2"/><path d="M340 44 l6 4 -6 4" fill="#009BDB"/><rect x="352" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="364" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">03</text><text x="364" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">With folder access</text><path d="M508 48 L522 48" stroke="#009BDB" stroke-width="2"/><path d="M516 44 l6 4 -6 4" fill="#009BDB"/><rect x="528" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="540" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">04</text><text x="540" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">It reads and runs</text></svg></div>
+    <ol class="steps"><li>In the chat window, the model sees only what you paste. Every session starts from nothing, and anything it produces you have to copy back out by hand.</li><li>With access to a folder, it reads your actual files, writes new ones, runs code, and checks its own work by running it again.</li><li>The practical test: can it open the file you are talking about? If not, you are in the shallow end.</li><li>Nothing about the model changes. What changes is whether it can reach your work.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Read every .csv in this folder. For each one, tell me how many rows it has,
+what the columns are, and whether the ID column is unique. Then tell me which
+two files look like they came from the same study.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Did it actually open the files, or describe what it would do? Ask it to quote a real value from one of them.</li><li>If it says a file is missing, it probably is. It is not guessing about what it can see.</li></ul></div><div><h4>What goes wrong</h4><ul><li>People try this prompt in a chat window, get a plausible essay about how one might approach the task, and conclude the whole thing is overhyped. That is the single most common way faculty write this off.</li></ul></div></div>
+    <div class="shot">Screenshot slot — needs capturing</div>
+  </div>
+</details>
+
+<details class="piece" data-area="AI foundations">
+  <summary><span class="pid">F-04</span><span class="ptitle">What you can put in, and where</span><span class="pone">Which tools CBS licenses, what each is approved for, and what never goes in.</span><span class="tags"><span class="tg">AI foundations</span><span class="tg lvl">Start</span><span class="tg warn">Not signed off</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Before you put anything into a model that is not already public. This is the one page on this site where being wrong has consequences beyond wasted time.</p>
+    <div class="figcheck"><span class="balabel">Before you trust it</span><ul><li>Nothing in this piece should be written by anyone other than General Counsel and IT. It is the only item in this library that is a compliance statement rather than a how-to.</li><li>Until it is signed off, it ships as this skeleton, visibly incomplete, rather than as a confident guess.</li></ul></div>
+    <ol class="steps"><li>[Needs General Counsel and IT] Which of Claude, OpenAI and Gemini CBS licenses, and under what agreement.</li><li>[Needs General Counsel and IT] What each licensed tool is approved for: published work, unpublished data, student records, personnel matters.</li><li>[Needs General Counsel and IT] What never goes in, stated as a short list rather than a policy document.</li><li>[Needs IT] Who to contact when you are unsure, and how long an answer takes.</li></ol>
+    
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Nothing in this piece should be written by anyone other than General Counsel and IT. It is the only item in this library that is a compliance statement rather than a how-to.</li><li>Until it is signed off, it ships as this skeleton, visibly incomplete, rather than as a confident guess.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Faculty assume the rules are the same as whatever they read about another university. They are not. The absence of this page is itself a risk, which is why the skeleton is here rather than nothing.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="AI foundations">
+  <summary><span class="pid">F-09</span><span class="ptitle">What a model is, and whether the choice matters</span><span class="pone">A model is the engine; the picker matters far less than what you gave it to work with.</span><span class="tags"><span class="tg">AI foundations</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> When you are choosing from a dropdown and want to know whether it matters, or when someone tells you the answer would have been better on a different one.</p>
+    <div class="ba"><div class="bapanel"><span class="balabel">What you get by default</span><p>Switching to the most capable model in the dropdown and asking the same vague question again — then concluding the difference between models is marketing.</p></div><div class="bapanel after"><span class="balabel">What you are after</span><p>Giving the ordinary model the actual document, the real constraint and what a good answer would contain — and reaching for a stronger one only when the task genuinely needs sustained reasoning rather than more context.</p></div></div>
+    <ol class="steps"><li>A model is a single trained system. Several exist at once, and they differ along two axes you actually care about: how hard they will think, and how fast and cheap they are.</li><li>Roughly: a most-capable tier for demanding reasoning and long multistep work, an everyday tier that balances speed against depth, and a fast cheap tier for high-volume simple jobs. The vendors ship a new generation every few months and the names change, so learn the shape and look up the current names when you need them.</li><li>There is a second dial most people never touch: how much effort it spends on a given answer. The documentation is explicit that tuning effort is often a better lever than switching models — and it is the one you can change per task.</li><li>What the model cannot change: whether it can reach your files, whether you told it what the project is, whether you gave it the real data or a description of the data. Those decide more than the dropdown does.</li><li>If you want the current names, prices and what each is for, read it from the vendor rather than from a page like this one, which will be out of date by the time you need it.</li></ol>
+    
+    <div class="twocol"><div><h4>What to check</h4><ul><li>If you are about to blame the model, first check: did it have the actual file? Did it have the project's CLAUDE.md? Did you tell it what good looks like? Change those before changing the model.</li><li>If two models disagree on a factual question, neither is evidence. Go and check the source.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Model shopping instead of prompt fixing. Switching engines rarely rescues a task that failed because the thing had no access to the data.</li><li>Treating a model name as a quality grade. 'Which is best' depends on the job; the fast cheap one is the right answer for classifying a thousand abstracts.</li><li>Writing a model name into teaching material or a syllabus. It will be wrong within a term. Name the tier and link the vendor's current list.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="AI foundations">
+  <summary><span class="pid">F-11</span><span class="ptitle">Who can see what you made, and how to check</span><span class="pone">What a published page actually is, which of three states it is in, and the one check that tells you the truth rather than what you assume.</span><span class="tags"><span class="tg">AI foundations</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Before you send anyone a link. Also once, properly, now — because the belief most people hold about this is wrong in both directions at once.</p>
+    <div class="figcheck"><span class="balabel">Before you trust it</span><ul><li>The signed-out check is the only ground truth. Everything else is an assumption about a setting, and settings get changed.</li><li>Search the source for the things that should not be there: a name, an email address, a number. Four seconds each, and it is the search nobody runs.</li><li>Confirm which object you are sharing — the page, or the conversation that produced it. They are different things with different controls, and the one you almost always mean is the page.</li><li>Before anything with real data goes into a page at all, see F-04. This piece tells you who can see it; that one tells you what is allowed to be in it, and it is still waiting on sign-off.</li></ul></div>
+    <ol class="steps"><li>Start from the default, which is not what people fear. A page you publish is private: you, and anyone you have given access. Having the link is not the same as having access.</li><li>Then learn the three states and know which one you are in before you send anything: only you; named people you have added; or anyone with the link. The third is the one to be deliberate about, because there the link is the permission. Someone forwards it and that forwarding granted access, and you cannot un-forward it.</li><li>Understand what travels with the page, which is more than what is on the screen. The table you pasted in to make the chart, the list of names in the source, the dataset behind the figure — if it is in the file, it is shared, whether or not it is displayed. Anyone can read the source of a page they can open.</li><li>Assume earlier versions are retrievable by anyone who can edit it. If the first version had real names in it and the fourth does not, publishing over it did not remove it. The time to not publish something is before, not after.</li><li>Now the check that actually tells you something: open the link in a browser where you are not signed in. What you see is what a stranger sees — and if you see nothing, that is the system working. Assumption and inspection differ here more often than anywhere else on this site.</li><li>For named-person sharing you cannot test it that way, so read the access list instead, and read it again before each re-share. Sharing can be changed by anyone with the rights to change it, and you will not necessarily be told.</li><li>The rule that saves you the audit: decide the audience before you build the thing, not after. If it is going to be shared, do not put anything in it you would not put on that audience's screen. That is a much easier discipline than going back through a finished page looking for what should not be there.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Read back the page I have published at [link] and give me an inventory,
+not a summary.
+
+List every piece of data it contains, including anything that is in the file
+but not visible on screen: embedded tables, values behind a chart, names,
+email addresses, file paths, identifiers, anything in a comment.
+
+For each one, say whether it is visible to a reader or only present in the
+source.
+
+Then tell me which items would be a problem if this page were forwarded to
+someone outside my institution. Do not reassure me; just list them.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>The signed-out check is the only ground truth. Everything else is an assumption about a setting, and settings get changed.</li><li>Search the source for the things that should not be there: a name, an email address, a number. Four seconds each, and it is the search nobody runs.</li><li>Confirm which object you are sharing — the page, or the conversation that produced it. They are different things with different controls, and the one you almost always mean is the page.</li><li>Before anything with real data goes into a page at all, see F-04. This piece tells you who can see it; that one tells you what is allowed to be in it, and it is still waiting on sign-off.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Assuming private means it is safe to put anything in. Private is a statement about who can open it today, not about what belongs in it.</li><li>Treating 'anyone with the link' as obscure. It is unlisted, which is not the same as secret, and an unlisted link in an email thread is one forward from an audience you did not pick.</li><li>Publishing a corrected version to remove something sensitive and considering it handled. It is still in the history.</li><li>Setting the sharing once and assuming it stayed that way. Check before each re-share, not once at the beginning.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece link" data-area="AI foundations">
+  <summary><span class="pid">F-01</span><span class="ptitle">What an agent actually is</span><span class="pone">The difference between something that answers you and something that goes away, does the work, and comes back with it.</span><span class="tags"><span class="tg">AI foundations</span><span class="tg lvl">Start</span><span class="tg ext">Vendor video</span></span></summary>
+  <div class="body"><p class="when"><b>Why we do not make this.</b> Claude, OpenAI and Gemini all publish this free, and all three do it well. Making our own version adds nothing and dates faster.</p><p class="nolink">Link to be added once the specific lesson has been confirmed for the tool CBS licenses. No URL goes here unverified.</p></div>
+</details>
+
+<details class="piece link" data-area="AI foundations">
+  <summary><span class="pid">F-10</span><span class="ptitle">The current model lineup, from the vendor</span><span class="pone">Which models exist right now, what each is for, and what they cost.</span><span class="tags"><span class="tg">AI foundations</span><span class="tg lvl">Start</span><span class="tg ext">Vendor doc</span></span></summary>
+  <div class="body"><p class="when"><b>Why we do not make this.</b> This changes every few months. Anything we write goes stale; the vendor's own table does not.</p><p class="golink"><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">Anthropic — Models overview &rarr;</a></p></div>
+</details>
+
+<details class="piece" data-area="Setting up">
+  <summary><span class="pid">S-01</span><span class="ptitle">Install an editor (e.g. VS Code), and why you would bother</span><span class="pone">A free window onto your own files, so you can see what was changed instead of taking its word for it.</span><span class="tags"><span class="tg">Setting up</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Before anything hands-on. This is the one prerequisite, and the reason for it is not the reason people assume.</p>
+    <div class="figwrap"><svg viewBox="0 0 680 96" class="fig" aria-hidden="true"><rect x="0" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="12" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">01</text><text x="12" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Download VS Code</text><path d="M156 48 L170 48" stroke="#009BDB" stroke-width="2"/><path d="M164 44 l6 4 -6 4" fill="#009BDB"/><rect x="176" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="188" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">02</text><text x="188" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Open your folder</text><path d="M332 48 L346 48" stroke="#009BDB" stroke-width="2"/><path d="M340 44 l6 4 -6 4" fill="#009BDB"/><rect x="352" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="364" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">03</text><text x="364" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">See what changed</text><path d="M508 48 L522 48" stroke="#009BDB" stroke-width="2"/><path d="M516 44 l6 4 -6 4" fill="#009BDB"/><rect x="528" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="540" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">04</text><text x="540" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Read without Excel</text></svg></div>
+    <ol class="steps"><li>Why bother at all: because the moment anything starts editing your files, the only question that matters is what it changed. An editor shows you — added lines in one colour, removed lines in another. Without it you are approving work you have not read, which is the single worst habit available here.</li><li>Second reason: it opens plain text without touching it. Your .csv, your R scripts, a Qualtrics .qsf, your CLAUDE.md are all just text. Opening a data file in Excel can silently rewrite it — dates reformatted, leading zeros eaten. An editor opens the same file and changes nothing. If you keep a read-only raw data folder, this is how you look inside it safely.</li><li>Third: it is the window onto the project folder from S-08. The file tree on the left is the project — what exists, what is new, what you forgot to delete.</li><li>Now the install. Download VS Code from code.visualstudio.com. Unzip it, drag it to Applications. It is free and it is not a subscription.</li><li>Open it, choose Open Folder, and pick the folder your project lives in.</li><li>Click any file to read it. Nothing you do by clicking can break anything.</li><li>That is the whole prerequisite. You are not learning to code. You are getting a window onto your own work, and the ability to say no to a change.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>I have VS Code open on this folder. Walk me through what each file is for, in
+plain language. Tell me which ones are raw data I should never edit by hand,
+which are generated and safe to delete because a script rebuilds them, and
+which are the ones I actually work in.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>You can see a file tree on the left and read a file in the middle. That is the bar.</li><li>Open a .csv in it. It should look like plain text, not like a spreadsheet — that is the point, not a problem.</li><li>If the folder looks empty, you probably opened the wrong one.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Installing it, seeing something that looks like a programming tool, and closing it. It is a text editor with a file tree. You are using it as a window, not as a development environment.</li><li>Skipping it and working entirely in a chat window, then wondering why you have no idea what changed in your files. The review step is the whole value, and there is nowhere to do it.</li><li>Opening your raw data in Excel out of habit because that is what double-clicking does. Excel edits as it opens; this does not.</li></ul></div></div>
+    <div class="shot">Screenshot slot — needs capturing</div>
+  </div>
+</details>
+
+<details class="piece" data-area="Setting up">
+  <summary><span class="pid">S-02</span><span class="ptitle">Write a skill: tell it once how you want things done</span><span class="pone">A correction you keep repeating, written down once, so you stop repeating it.</span><span class="tags"><span class="tg">Setting up</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> The moment you notice you have given the same instruction three times. Before that it is premature; after that you are wasting your own time.</p>
+    
+    <ol class="steps"><li>Notice the repeated correction. 'Em dashes, not hyphens.' 'Never open with a throat-clearing sentence.' 'Always cite the page number.'</li><li>Write a short file that says when to use the guidance and what the rules are. The when matters more than the what.</li><li>Save it where your assistant reads skills from, in its own folder, named for the task.</li><li>Next time, it applies without being asked. When it gets one wrong, edit the line rather than re-explaining in chat.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Here are six emails I have written. Work out the rules I seem to follow:
+sentence length, how I open, how I close, what I never say. Write them as a
+short list of instructions someone else could follow. Be specific enough that
+I could hand it to a new assistant.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Does the description say when to use it, rather than what it is? 'Malia's style' never fires. 'Use when drafting emails she will send as herself' fires every time.</li><li>Are the rules specific enough to follow? 'Write well' is not a rule. 'Em dashes, not hyphens' is.</li></ul></div><div><h4>What goes wrong</h4><ul><li>The commonest failure is a vague description, so it never loads and you conclude skills do not work. The second is writing forty rules on day one instead of five you actually hold.</li></ul></div></div>
+    <div class="shot">Screenshot slot — needs capturing</div>
+  </div>
+</details>
+
+<details class="piece" data-area="Setting up">
+  <summary><span class="pid">S-08</span><span class="ptitle">Set up a folder it can actually work in</span><span class="pone">One folder per project, opened from that folder, with a plain-text file telling it what the project is.</span><span class="tags"><span class="tg">Setting up</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Before your first real session. The difference between people who find this useful and people who find it frustrating is almost always whether they did this.</p>
+    <div class="figwrap"><svg viewBox="0 0 680 96" class="fig" aria-hidden="true"><rect x="0" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="12" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">01</text><text x="12" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">One folder per project</text><path d="M156 48 L170 48" stroke="#009BDB" stroke-width="2"/><path d="M164 44 l6 4 -6 4" fill="#009BDB"/><rect x="176" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="188" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">02</text><text x="188" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Open it there</text><path d="M332 48 L346 48" stroke="#009BDB" stroke-width="2"/><path d="M340 44 l6 4 -6 4" fill="#009BDB"/><rect x="352" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="364" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">03</text><text x="364" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Write a CLAUDE.md</text><path d="M508 48 L522 48" stroke="#009BDB" stroke-width="2"/><path d="M516 44 l6 4 -6 4" fill="#009BDB"/><rect x="528" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="540" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">04</text><text x="540" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">It reads it every time</text></svg></div>
+    <ol class="steps"><li>Make one folder per project, not one folder for everything. A paper, a course, a committee. Put the data, the drafts and the notes inside it.</li><li>Open it from that folder. In the terminal that means changing into the folder first, then starting Claude Code; in the desktop app it means picking that folder as the working directory. What it can see is scoped to where you started it.</li><li>In that folder, make a file called CLAUDE.md. Plain text. Say what the project is, where the data lives, what the file names mean, and anything you would otherwise explain to a new RA every time.</li><li>It reads that file at the start of every session, so you stop re-explaining. Personal preferences that apply to all your projects go in ~/.claude/CLAUDE.md instead, and both load together.</li><li>If you would rather not write it from scratch, run /init in the folder and it drafts one by reading what is there. Then edit it, because the draft describes the files and not your intentions.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Read every file in this folder and draft a CLAUDE.md for it. Say what the project
+is, what each data file contains, and which files are drafts versus final. Flag
+anything whose purpose you could not work out from the contents — I will fill
+those in myself.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Start a new session and ask it something only the CLAUDE.md would tell it. If it does not know, the file is in the wrong folder or you started somewhere else.</li><li>The file should be short. If it runs past a page, you are writing documentation nobody reads instead of instructions it follows.</li></ul></div><div><h4>What goes wrong</h4><ul><li>One giant folder for everything. Then it reads twenty irrelevant projects at the start of every session and gets slower and vaguer.</li><li>Writing the CLAUDE.md as a description instead of as instructions. 'This project studies salary ranges' tells it nothing. 'Never drop rows without telling me how many' changes what it does.</li><li>Starting it from your home folder, then wondering why it cannot find the file you are asking about.</li></ul></div></div>
+    <div class="shot">Screenshot slot — needs capturing</div>
+  </div>
+</details>
+
+<details class="piece" data-area="Setting up">
+  <summary><span class="pid">S-09</span><span class="ptitle">Skills worth having before you write your own</span><span class="pone">A handful of skills do most of the work. Install those, use them for a month, then write your own.</span><span class="tags"><span class="tg">Setting up</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> After you have written one skill of your own and understood the shape, but before you try to write ten. The second skill is usually a worse version of something that already exists.</p>
+    <div class="figcheck"><span class="balabel">Before you trust it</span><ul><li>Start a new session and do the thing the skill is for without mentioning the skill. If it does not fire, the description is written as a summary instead of a trigger.</li><li>Open the file and read it. It should be short enough to read in a minute.</li><li>One rule per skill. A skill with nine unrelated rules in it fires for all nine or none.</li></ul></div>
+    <ol class="steps"><li>A skill is a folder with a file called SKILL.md in it. Yours live at ~/.claude/skills/&lt;name&gt;/SKILL.md and apply to every project; a skill meant for one project lives at .claude/skills/&lt;name&gt;/SKILL.md inside that project and can be shared with whoever else works on it.</li><li>The frontmatter at the top is what decides when the skill fires. Only the description really matters: it is the trigger, so write it as the circumstances in which the skill applies, not as a summary of what it contains.</li><li>Some skills ship with the tool and need no installing — /code-review, /debug, /loop and /doctor among them. Type the slash and the name.</li><li>The skills worth writing yourself are the ones nobody else can: your writing voice, your field's conventions, how your lab names files, the format your committee expects a memo in.</li><li>Ask it to write the skill rather than writing the file by hand. You describe the rule, it writes the file in the right place in the right shape.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>I keep correcting you the same way. Write a skill that captures it so I stop.
+The rule is: [state the correction in one sentence]. Put it in my personal skills
+folder, and write the description as the situations where it should fire, not as
+a summary of the rule. Show me the file before you save it.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Start a new session and do the thing the skill is for without mentioning the skill. If it does not fire, the description is written as a summary instead of a trigger.</li><li>Open the file and read it. It should be short enough to read in a minute.</li><li>One rule per skill. A skill with nine unrelated rules in it fires for all nine or none.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Writing the description as 'This skill handles formatting.' It never fires, because nothing you type looks like that sentence. Write the circumstances instead: 'Use when drafting a memo Malia will sign.'</li><li>Writing skills before you have the corrections. You cannot guess which instructions you will repeat; you discover them by repeating them.</li><li>Putting a project's conventions in the personal folder, so they follow you into unrelated work.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Setting up">
+  <summary><span class="pid">S-10</span><span class="ptitle">Plan mode: see the plan before anything changes</span><span class="pone">It goes and reads your actual files, then tells you what it intends to do — and nothing happens until you say so.</span><span class="tags"><span class="tg">Setting up</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Before anything you would mind it getting wrong: a folder of real work, an analysis you have not finished, code you inherited. Also whenever you are not certain you have explained the task well, which is more often than it feels.</p>
+    <div class="figwrap"><svg viewBox="0 0 680 96" class="fig" aria-hidden="true"><rect x="0" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="12" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">01</text><text x="12" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Ask in plan mode</text><path d="M156 48 L170 48" stroke="#009BDB" stroke-width="2"/><path d="M164 44 l6 4 -6 4" fill="#009BDB"/><rect x="176" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="188" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">02</text><text x="188" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">It reads your files</text><path d="M332 48 L346 48" stroke="#009BDB" stroke-width="2"/><path d="M340 44 l6 4 -6 4" fill="#009BDB"/><rect x="352" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="364" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">03</text><text x="364" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">You get a plan</text><path d="M508 48 L522 48" stroke="#009BDB" stroke-width="2"/><path d="M516 44 l6 4 -6 4" fill="#009BDB"/><rect x="528" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="540" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">04</text><text x="540" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">You push back, then go</text></svg></div>
+    <ol class="steps"><li>Switch to plan mode and ask for the thing you actually want. You do not ask for a plan — you ask for the work, and the mode makes it come back with a plan instead of changes.</li><li>Understand what makes this different from asking 'how would you approach this' in ordinary chat. In plan mode it goes and reads your files first. The plan comes back naming your actual columns, your actual file layout, the thing in your script that will break. A chat answer is a guess about a generic project; this is not.</li><li>Read the plan for three things: the files it says it will touch, the files it says it will leave alone, and what it says it is unsure about. The second and third are where the value is. A plan that lists only actions has not thought about scope.</li><li>Push back. This is the step that makes the mode worth having and the step everyone skips. Approving the first plan uses the mechanism as a formality — instead say 'you have assumed the exclusions happen before the merge; they happen after' and get the next plan. Iterating on a plan costs ninety seconds. Iterating on work it has already done costs an afternoon and a careful reading of a diff.</li><li>Then let it run. The plan you approved is what it works from, so the time you spent arguing with it is the time you did not spend reading fourteen changed files wondering which three you did not want.</li><li>To get there: in the desktop app, the mode selector in the row under the prompt box. In the terminal, Shift+Tab cycles the modes, or start in it with claude --permission-mode plan.</li><li>The other modes exist and matter less. Manual, the default, asks before most edits and is a fine place to stay. Accept edits stops asking inside your working folder. Auto has a second model review each action, which is faster and is not the same as safe. Bypass permissions turns off most prompts and belongs in a throwaway container, not in the folder your data lives in.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Before you change anything, work in plan mode.
+
+Read this folder and tell me how you would do the following: [the task].
+
+In the plan, state explicitly:
+  - which files you will change, and what you will change in each
+  - which files you will not touch
+  - what you are assuming that I have not told you
+  - anything you found in the folder that contradicts what I asked for
+
+Do not write the plan from what projects like this usually look like. Read mine
+first, and refer to my actual file and column names. If something you need is
+not there, say so rather than planning around a file you have assumed exists.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Does the plan name your actual files and columns? If it is generic, it did not read enough — send it back rather than approving it, because a generic plan produces generic changes to specific work.</li><li>Does it say what it will leave alone? Scope creep is the most common failure, and the plan is the only cheap place to catch it.</li><li>Does it list its assumptions? If it has no assumptions, it has not understood the task; every real task has several.</li><li>The mode is shown in the interface — the row under the prompt box, or the status line in the terminal. If you cannot remember which mode you are in, you are in the wrong one for work that matters.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Approving the first plan. The mechanism is the argument, not the ceremony. If you have nothing to push back on, you probably have not read it.</li><li>Using it for a one-line fix. Plan mode on a typo is friction for its own sake, and doing that for a week teaches you to approve without reading.</li><li>Assuming /permissions switches modes. It does not — that dialog is for permission rules and for the list of actions a review blocked. Mode switching is the selector under the prompt box, or Shift+Tab.</li><li>Treating the plan as a contract. It is a statement of intent from something that will discover things as it goes; what it buys you is that the discoveries happen against a shared understanding instead of a guess.</li></ul></div></div>
+    <div class="shot">Screenshot slot — needs capturing</div>
+  </div>
+</details>
+
+<details class="piece" data-area="Setting up">
+  <summary><span class="pid">S-07</span><span class="ptitle">Set up the branding packet, so what you make looks like the School made it</span><span class="pone">One folder and one short text file, after which decks, one-pagers and pages come back in the right blue with the right logo without you asking.</span><span class="tags"><span class="tg">Setting up</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Once, before the next thing you make that anyone outside your office will see. Worth an hour because you never spend that hour again.</p>
+    
+    <ol class="steps"><li>Put the packet in one folder the model can read: the guidelines, the logo files in every variant, the licensed fonts, any official template. Most people already have all of this scattered across Downloads and three email threads.</li><li>Now the step that is the whole piece. The packet as shipped is built for a designer, and a forty-page guidelines PDF is not something a model applies reliably — it will read it, get most of it right, and quietly differ from itself next week. Extract the facts once into a short text file, BRAND.md, in that folder. Ten to thirty lines.</li><li>What goes in it: the hex values with what each is for, the typeface and the fallback to use where the licensed one cannot go, which logo variant belongs on which background, clear space and minimum size, and the short list of things you must never do — stretch it, recolour it, put it on a busy photograph.</li><li>Have it draft BRAND.md from the guidelines PDF, then check the draft against the PDF yourself, properly, once. This file becomes the authority for everything you generate afterwards, so an error in it does not stay in it — it propagates into every deck you make for a year.</li><li>Make the assets referable. Licensed font files often arrive with meaningless names — the four Neue Haas Grotesk files in this packet are named as digit strings, so you cannot tell Bold from Italic without opening them. One command prints what each one actually is — it needs the fonttools package, which pip install fonttools provides — and then you rename them and say so in BRAND.md.</li><li>Write down what is official and what is not. A packet usually contains someone's unofficial template alongside the real thing, and that distinction lives in a folder name you will forget. State it in BRAND.md, with which one may be used for anything leaving the building.</li><li>Then ask for things: a deck, a one-pager, a web page. It reads BRAND.md and the result arrives on brand. The library you are reading is the worked example — its stylesheet was extracted from the guidelines once and has been reused unchanged on every page since.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>In this folder is our branding packet: the guidelines PDF, logo files, licensed
+fonts, and a slide template.
+
+Read the guidelines and write me a BRAND.md for this folder. Keep it under
+thirty lines and make it a reference, not a summary — it is going to be read by
+you, every time, before you make anything.
+
+Include: every colour as a hex value with what it is for; the typeface, its
+weights, and the fallback for anywhere the licensed font cannot be embedded;
+which logo file goes on which background, by filename; clear space and minimum
+size; and the things that are explicitly forbidden.
+
+Two rules. Every value must come from the guidelines — if the PDF does not
+state something, write 'not specified' rather than a sensible default. And give
+me the page number for each value, so I can check it without re-reading the
+whole document.</pre></div><div class="prompt cmd"><span class="plabel">The command</span><pre>python3 -c "import glob; from fontTools.ttLib import TTFont; [print(f, TTFont(f)['name'].getDebugName(2)) for f in sorted(glob.glob('*.ttf'))]"</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Check BRAND.md against the guidelines yourself, line by line, the one time. Everything you make afterwards inherits whatever is in it, including the mistakes, and you will not go back to this file.</li><li>Any value marked 'not specified' is a question for whoever owns the brand, not a gap to fill in with something reasonable. Reasonable and correct are different, and only one of them survives a review.</li><li>Make one thing and hold it next to an official piece. You are checking the blue, the typeface, and whether it used the right logo for that background.</li><li>Before you publish anything that embeds a font, check what the licence permits. Licensed typefaces travel with terms, and a web page is a different use from a deck on your own screen — which is why the fallback belongs in BRAND.md.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Handing over the whole guidelines PDF every time. It is slow, it costs more every single time, and it will read it slightly differently on different days. Extract once.</li><li>Letting it supply a hex value it did not find. Models are confident about brand colours and wrong about them; BRAND.md should say that anything not in the file must be asked about.</li><li>Using the unofficial template for something external because it was the one that opened. Write the distinction down while you still remember it.</li><li>Expecting on-brand to mean finished. What this buys is that the colours, the type and the logo are right and you have stopped re-deciding them. Whether the layout is any good is still your judgement.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece link" data-area="Setting up">
+  <summary><span class="pid">S-11</span><span class="ptitle">Projects and context, in your vendor's own words</span><span class="pone">The same idea as the folder setup above, documented for the specific interface you are looking at.</span><span class="tags"><span class="tg">Setting up</span><span class="tg lvl">Start</span><span class="tg ext">Vendor doc</span></span></summary>
+  <div class="body"><p class="when"><b>Why we do not make this.</b> S-08 covers this hands-on. What a vendor does better is its own screens, which change faster than we could re-film. Link the specific lesson for whichever tool CBS licenses.</p><p class="nolink">Link to be added once the specific lesson has been confirmed for the tool CBS licenses. No URL goes here unverified.</p></div>
+</details>
+
+<details class="piece" data-area="Research">
+  <summary><span class="pid">R-01</span><span class="ptitle">Literature search you can actually trust</span><span class="pone">Finding work in an area, and verifying that what comes back exists.</span><span class="tags"><span class="tg">Research</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Use it to map an area you are new to, or to check you have not missed something. Do not use it as the last word on priority or on what a paper claims.</p>
+    <div class="figcheck"><span class="balabel">Before you trust it</span><ul><li>Search every title before you cite it. This is not optional and it is where people get burned.</li><li>A real paper will have a findable DOI. Ask for the DOI as part of the output and check a sample.</li><li>If a citation is perfectly on point and you have never heard of it, be more suspicious, not less.</li></ul></div>
+    <ol class="steps"><li>Ask for the landscape, not a list. You want to know how the area divides, not twenty titles.</li><li>Ask for the specific claim each paper makes, so you can tell whether you need to read it.</li><li>Verify every citation you intend to use. Search the title. If it does not resolve, it does not exist.</li><li>Then read the ones that survived. This finds candidates; it does not replace reading.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>I work on how people interpret ambiguous feedback at work. Map the literature
+for me: what are the main lines of argument, who is associated with each, and
+where do they actually disagree? For each paper, give the specific claim, not
+a summary. Flag anything where you are unsure the paper exists.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Search every title before you cite it. This is not optional and it is where people get burned.</li><li>A real paper will have a findable DOI. Ask for the DOI as part of the output and check a sample.</li><li>If a citation is perfectly on point and you have never heard of it, be more suspicious, not less.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Invented citations that look exactly right. This is the failure mode people have heard about, and it is real. The fix is mechanical: check every one. Worth running with a subject librarian, who does this for a living.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Research">
+  <summary><span class="pid">R-02</span><span class="ptitle">Read a stack of PDFs and find the disagreement</span><span class="pone">Twenty papers in, and a map of where they actually conflict rather than a summary of each.</span><span class="tags"><span class="tg">Research</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> When you are entering an area, preparing a review, or trying to find the gap your paper sits in. Not a substitute for reading the five that matter.</p>
+    <div class="ba"><div class="bapanel"><span class="balabel">What you get by default</span><p>Twenty PDFs, a working sense that 'the literature is mixed', and a reading list you are going through one paper at a time.</p></div><div class="bapanel after"><span class="balabel">What you are after</span><p>Six papers find the effect holds under time pressure and four find it reverses. The disagreement is not about the effect, it is about how pressure was induced — and two of the four used a manipulation the others would not accept.</p></div></div>
+    <ol class="steps"><li>Put the PDFs in one folder. Twenty is a reasonable number; two hundred is a different task.</li><li>Ask for disagreements, not summaries. A summary of each is twenty summaries you still have to read.</li><li>Ask it to name which papers sit on each side, so you can go and check.</li><li>Follow up on the one or two conflicts that matter to your question.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Read every PDF in this folder. Do not summarise them one by one. Instead tell
+me: where do these papers actually disagree with each other? For each
+disagreement, name which papers are on each side, state the claim each side
+makes, and say whether the disagreement is about theory, method, or data.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Pick one disagreement and read both papers. If it characterised them correctly, the rest is probably sound.</li><li>Watch for manufactured conflict. Sometimes papers simply address different questions and it will narrate that as disagreement if you ask for disagreement.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Asking for a summary and getting twenty paragraphs you still have to read. The value is in the synthesis across papers, which is the thing that is tedious for you and easy for it.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Research">
+  <summary><span class="pid">R-12</span><span class="ptitle">Analyse data you cannot hand over</span><span class="pone">Give it the shape of your data instead of your data. It writes the code; you run it on the real file.</span><span class="tags"><span class="tg">Research</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Whenever the data is confidential, under IRB restriction, proprietary, or just too big to upload. Which is to say: most of the time. This is the piece that gets round the objection that stops most people before they start.</p>
+    <div class="figwrap"><svg viewBox="0 0 680 96" class="fig" aria-hidden="true"><rect x="0" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="12" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">01</text><text x="12" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Describe the shape</text><path d="M156 48 L170 48" stroke="#009BDB" stroke-width="2"/><path d="M164 44 l6 4 -6 4" fill="#009BDB"/><rect x="176" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="188" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">02</text><text x="188" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">It writes the script</text><path d="M332 48 L346 48" stroke="#009BDB" stroke-width="2"/><path d="M340 44 l6 4 -6 4" fill="#009BDB"/><rect x="352" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="364" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">03</text><text x="364" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">You run it locally</text><path d="M508 48 L522 48" stroke="#009BDB" stroke-width="2"/><path d="M516 44 l6 4 -6 4" fill="#009BDB"/><rect x="528" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="540" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">04</text><text x="540" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Paste back errors</text></svg></div>
+    <ol class="steps"><li>Do not upload the file. Describe its structure instead: how many rows, what each row is, every column with its type and plausible range, and which values mean what. A Qualtrics export's own column names are usually enough.</li><li>Ask it to write the scripts against that description — 01-clean.R and 02-analyze.R, reading from data/raw/ and writing to data/clean/, every path through here::here() so the script runs from inside the study folder.</li><li>Run them yourself, on your own machine, against the real file. The data never leaves.</li><li>When something breaks, paste back the error message and the structure it complained about — str() or glimpse() output, not the rows. An error message is not data.</li><li>If you want it to see a worked example, hand it ten rows of invented data in the same shape. Mock data is not your data, and it is enough to debug against.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>I have a Qualtrics export I cannot share with you. Here is its shape instead:
+
+  ~180 rows, one per participant.
+  ResponseId      chr, unique
+  condition       chr: "control" | "range" | "point"
+  offer           num, 0-200000, roughly 8% missing
+  attn_1, attn_2  int 1-7, pass = 4
+  duration_sec    int
+  Q1..Q6          int 1-7, the scale items, Q3 reverse-coded
+
+Write 01-clean.R and 02-analyze.R for this. Use here::here() for every path,
+read from data/raw/, write to data/clean/. Print the count and the reason for
+every row you drop, as its own line. The analysis is offer ~ condition with the
+Q1-Q6 mean as a covariate; report effect sizes with confidence intervals, not
+just p-values.
+
+Write nothing that assumes you have seen the real file. Where you need to guess
+at a value, stop and ask me instead.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Open the script and read it before you run it. You are checking one thing above all: that every row it drops is a row you meant to drop.</li><li>Run it twice in a fresh session. If it only works the second time, something is living in your environment rather than in the script.</li><li>Check the exclusion counts against what you expected. This is the number reviewers ask about every single time, and reconstructing it from memory later is miserable.</li></ul></div><div><h4>What goes wrong</h4><ul><li>It cannot see your results, so it cannot catch a bug that only shows up in the output — a merge that silently duplicated rows, a factor level that got dropped. You still have to read what comes back. The code being clean is not the same as the answer being right.</li><li>Pasting in 'a few rows just so you can see it' when those rows are real participants. If it is real, it is data. Invent the ten rows instead.</li><li>Describing the data loosely and getting code that assumes a column is numeric when it came back as character. Qualtrics exports almost everything as text; say so.</li></ul></div></div>
+    <div class="shot">Screenshot slot — needs capturing</div>
+  </div>
+</details>
+
+<details class="piece" data-area="Research">
+  <summary><span class="pid">R-13</span><span class="ptitle">A dashboard that checks your assumptions before you do</span><span class="pone">One page you open in a browser showing distributions, outliers, cell sizes and assumption checks, built for deciding what to exclude.</span><span class="tags"><span class="tg">Research</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> After cleaning and before analysis — the moment you are about to decide what to drop. Also when a coauthor asks what the data look like and you would rather send a link than a folder of PNGs.</p>
+    <div class="figcheck"><span class="balabel">Before you trust it</span><ul><li>Do the cell sizes after your intended exclusions leave you with a design you can still analyse? This is the thing you want to find out now rather than after you have committed to the exclusions.</li><li>Look at two or three of the flagged outliers as actual rows. Some are data entry, some are real people with real answers, and the plot cannot tell you which.</li><li>If a distribution looks wrong — everything piled at one value, a scale running 1-5 when it should run 1-7 — stop. That is a cleaning bug, not a finding.</li></ul></div>
+    <ol class="steps"><li>Point it at the clean file and ask for a single self-contained page, not a folder of figures. The point is that it opens in one click and can be sent to a coauthor.</li><li>Ask for the things you would otherwise check one at a time: distribution of every numeric variable, the DV by condition, missingness per column, cell sizes, and the normality and equal-variance checks stated in words rather than as a bare p-value.</li><li>Ask for outlying rows to be listed with their identifier, so you can go and look at the actual participant rather than just seeing a dot on a plot.</li><li>Make it show exclusions as a ladder: starting N, each rule, how many it removed, N remaining. This is the table you will need for the paper anyway.</li><li>Critically: tell it to drop nothing. The dashboard exists so that you can decide what to drop. A dashboard that has already applied your exclusions cannot show you whether they were right.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Build me a single self-contained HTML page for data/clean/study1.csv that I can
+open in a browser and send to my coauthor.
+
+For every numeric variable: its distribution, and any rows more than 3 SD from
+the mean listed individually with their ResponseId so I can go look at them.
+For the DV: distribution by condition, side by side, plus the equal-variance and
+normality checks stated in a sentence I can read rather than a p-value I have to
+interpret.
+
+Show an exclusion ladder: starting N, then each rule I might apply (failed
+attention check, duration under 60s, duplicate IP, missing DV) as its own row
+with how many it would remove and what N would remain. Show cell sizes per
+condition at each step.
+
+Do not actually drop anything. This page is for deciding what to drop.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Do the cell sizes after your intended exclusions leave you with a design you can still analyse? This is the thing you want to find out now rather than after you have committed to the exclusions.</li><li>Look at two or three of the flagged outliers as actual rows. Some are data entry, some are real people with real answers, and the plot cannot tell you which.</li><li>If a distribution looks wrong — everything piled at one value, a scale running 1-5 when it should run 1-7 — stop. That is a cleaning bug, not a finding.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Letting the dashboard make the decision. It shows you that fourteen people sit beyond 3 SD; whether they are outliers or your effect is a judgement it cannot make for you.</li><li>Building it after you have already run the analysis. Then it becomes a document that justifies what you did rather than a tool that shapes it, and you will see what you expect to see.</li><li>Treating a normality test as a gate. With 180 participants almost anything fails it; what matters is whether the departure is big enough to change the answer.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Research">
+  <summary><span class="pid">R-03</span><span class="ptitle">Build a Qualtrics survey from a written design</span><span class="pone">A study design in prose goes in, a .qsf file you import straight into Qualtrics comes out, randomisation and attention checks included.</span><span class="tags"><span class="tg">Research</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> When you have the design settled and face an afternoon of clicking. Not when the design is still moving — fix the design first, because regenerating is cheap but re-piloting is not.</p>
+    <div class="figwrap"><svg viewBox="0 0 680 96" class="fig" aria-hidden="true"><rect x="0" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="12" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">01</text><text x="12" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Write the design</text><path d="M156 48 L170 48" stroke="#009BDB" stroke-width="2"/><path d="M164 44 l6 4 -6 4" fill="#009BDB"/><rect x="176" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="188" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">02</text><text x="188" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">It emits the .qsf</text><path d="M332 48 L346 48" stroke="#009BDB" stroke-width="2"/><path d="M340 44 l6 4 -6 4" fill="#009BDB"/><rect x="352" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="364" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">03</text><text x="364" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Import to Qualtrics</text><path d="M508 48 L522 48" stroke="#009BDB" stroke-width="2"/><path d="M516 44 l6 4 -6 4" fill="#009BDB"/><rect x="528" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="540" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">04</text><text x="540" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Click through it</text></svg></div>
+    <ol class="steps"><li>Write the design out properly: conditions, what varies between them, the exact wording of every item, response scales, randomisation, attention checks, and the order things appear in.</li><li>Ask for a .qsf file. It is JSON underneath, which is why this works at all — Qualtrics will import a file it did not create.</li><li>Import it: in Qualtrics, Projects, then Create project, then from a file. The survey appears with its blocks and logic already built.</li><li>Click through the whole thing yourself as a participant, in preview, once per condition. This is not optional and it is where you will find the problems.</li><li>Send changes back as changes — 'make Q7 required and reverse the scale on Q3' — rather than re-describing the whole survey.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Write me a Qualtrics .qsf file I can import directly.
+
+Three between-subjects conditions, randomly assigned with even allocation:
+control, range, point. Each sees the same vignette with one paragraph swapped;
+I will give you the three paragraphs below.
+
+After the vignette: the DV as an open numeric entry, validated to 0-200000 and
+required. Then the six scale items below, 1-7 Likert, matrix format, with Q3
+reverse-coded and the item order randomised within the block. Then two attention
+checks placed in different blocks, not adjacent. Then demographics, all optional.
+
+Capture condition in embedded data so it lands in the export as its own column.
+Tell me what you could not express in the .qsf and what I will have to set by
+hand in the interface.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Import it and preview it once per condition. Confirm that the paragraph that should have changed did, and that the ones that should not have did not.</li><li>Take the survey through to the end and check the export: is condition actually there as a column? That is the field people forget, and you discover it after data collection.</li><li>Check the randomisation is doing what you asked by previewing several times. Even allocation and random assignment are different settings.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Trusting the import without clicking through it. A .qsf can import cleanly and still have display logic pointing at the wrong block.</li><li>Asking for the survey before the design is settled. The file is quick to regenerate; the pilot you ran on the wrong version is not.</li><li>Assuming everything is expressible. Some Qualtrics features do not round-trip through a generated file — ask it to tell you what it could not do, and expect a short list.</li></ul></div></div>
+    <div class="shot">Screenshot slot — needs capturing</div>
+  </div>
+</details>
+
+<details class="piece" data-area="Research">
+  <summary><span class="pid">R-06</span><span class="ptitle">Get the hostile review before the journal does</span><span class="pone">The referee report you are going to get anyway, early enough to do something about it.</span><span class="tags"><span class="tg">Research</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Two weeks before you submit, not two days. Early enough that the answer can still be 'run another study' rather than 'write a paragraph explaining why we did not'.</p>
+    <div class="ba"><div class="bapanel"><span class="balabel">What you get by default</span><p>“This is a well-executed paper making a nice contribution to the literature. A few minor comments follow: the authors might consider discussing …”</p></div><div class="bapanel after"><span class="balabel">What you are after</span><p>“The central result is confounded with task difficulty and Study 2 does not rule it out. I would need a design that holds difficulty constant before I believed the claim in the abstract.”</p></div></div>
+    <ol class="steps"><li>Hand over the actual draft, not a summary. The weaknesses are in the hedging and the places the writing works too hard, and a summary smooths those out.</li><li>Name the journal and the field. 'Reviewer 2 at JPSP' and 'Reviewer 2 at Management Science' want genuinely different things and will reject you for different reasons.</li><li>Tell it explicitly not to be balanced. This is the step that makes the difference: left alone it will open with what is good about the paper, and the praise is worthless to you because it is unearned and automatic.</li><li>Ask for the single strongest reason to reject, stated the way a reviewer would state it. One reason, ranked — not a list of twenty minor comments, which is what you get if you do not ask.</li><li>Then ask the useful follow-up: which of these could be answered with the data you already have, which needs a new study, and which only needs the writing changed.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>You are Reviewer 2 at [journal]. You have seen forty papers making claims in
+this area and you are reading this one looking for the reason to reject it.
+
+Read the attached draft and give me:
+
+1. The single strongest reason to reject, stated the way you would state it in
+   the report. One reason, the strongest, not a list.
+2. The three claims you would not believe without seeing more, and exactly what
+   you would ask for.
+3. The confound or alternative explanation I have not ruled out, if there is one.
+4. Every place the writing claims more than the design can support. Quote the
+   sentences back to me.
+
+Do not tell me what is good about the paper. Do not open with a summary of what
+I did. I am not asking for a balanced review and I will not be using this to
+feel better about the manuscript.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>If the critique would apply to any paper in your field — 'the sample is from one population', 'causality cannot be established' — it has not read closely. Push back and ask what is wrong with this paper specifically.</li><li>Check the quoted sentences are really in your draft. A reviewer who misquotes you is annoying; a critique built on a sentence you did not write is useless.</li><li>The test of a good hostile review is that at least one item makes you uncomfortable. If you agree with all of it comfortably, ask again and tell it that it was too soft.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Not asking it to drop the balance, and getting a paragraph of praise followed by minor comments. That is the default register and it is the single reason people conclude this does not work.</li><li>Doing it two days before the deadline, when the only remaining response to 'you need another study' is to ignore it.</li><li>Treating the output as the review you will get. It is a rehearsal against a plausible reviewer, not a prediction of a real one — the value is in finding the holes, not in forecasting the decision.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Research">
+  <summary><span class="pid">R-14</span><span class="ptitle">Find the writing habits you cannot see</span><span class="pone">Your own published papers, read as a corpus, to find the tics you have stopped noticing — and then written into a rule so you stop making them.</span><span class="tags"><span class="tg">Research</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Once, properly, at any point in your career. Then again after a few years. It is not about a draft; it is about you, which is why it only works on several papers at once.</p>
+    <div class="ba"><div class="bapanel"><span class="balabel">What you get by default</span><p>“Your writing is clear and well-organised. You might consider varying your sentence length and reducing passive constructions.”</p></div><div class="bapanel after"><span class="balabel">What you are after</span><p>“You open 11 of 23 paragraphs with a subordinate clause before reaching the subject, and 'importantly' appears 14 times across five papers. Those are habits. Your long compound sentences in discussion sections are not — that is your voice, and it works.”</p></div></div>
+    <ol class="steps"><li>Give it four or five of your own published papers. Not one, and not a draft. A habit inside a single paper looks like a choice; it is only visible as a habit when it shows up in everything you have written.</li><li>Ask for patterns with counts and quoted examples, not for advice. 'Your writing could be more concise' is worthless. 'You open 11 of 23 paragraphs with a subordinate clause before reaching the subject' is something you can act on.</li><li>Name the specific things worth counting: stacked hedges, throat-clearing first sentences, nominalisations where a verb would do, sentence-length variance, how you bring in citations, and the handful of words you lean on without noticing.</li><li>Ask it to separate habit from voice. Some of what it finds is just how you write and should be left alone. Insist it says which is which and defends the call.</li><li>Then the part that makes it stick: take the three worst habits and write them into a skill, so the correction applies automatically instead of being something you have to remember at 11pm. See S-02 — this is the best possible source material for one, because the rules came from evidence rather than from a hunch.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Attached are five papers I have published. Read them as a corpus, not as five
+drafts to be reviewed, and tell me about my writing habits.
+
+For each pattern you find: name it, say how often it occurs with quoted examples
+from at least two different papers, and show me one instance rewritten.
+
+Look specifically for: stacked hedging ("may potentially suggest"), first
+sentences that clear the throat before saying anything, nominalisations where a
+verb would be stronger, sentences that run past 40 words with no clause break,
+how I introduce citations, and any word or construction I lean on more than I
+probably realise.
+
+Then separate the list into two: habits that are costing me clarity, and things
+that are simply how I write and should be left alone. Defend the second list —
+I want to know what you think my voice actually is, not just what is irregular.
+
+Rank the first list by how much fixing it would improve the prose.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Go and find the quoted examples in the original papers. If a quote is not there verbatim, the pattern it was offered as evidence for is not established either.</li><li>Does the 'leave this alone' list actually sound like you? If it hands back a voice you do not recognise, it has mistaken genre conventions for your own style.</li><li>Try the top habit on a draft you are writing now. A habit worth fixing is one you catch yourself making within a week of being told about it.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Giving it one paper. Then it reviews that paper, which is a different and much less useful thing — you get comments on an argument instead of a map of your defaults.</li><li>Accepting edits that flatten the writing into generic academic prose. Its instinct is toward the median paper in your field, and the median paper is not the target.</li><li>Asking 'how is my writing?' and taking the answer. Asked that way it will tell you your writing is clear and well-structured, which is true of almost nothing and useful for nothing.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Teaching">
+  <summary><span class="pid">T-01</span><span class="ptitle">Read three years of evaluations</span><span class="pone">Every comment you have ever received, and what students actually keep saying.</span><span class="tags"><span class="tg">Teaching</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Before you redesign a course, or when you have been avoiding the evaluations. Especially useful when a single harsh comment has been living in your head.</p>
+    <div class="ba"><div class="bapanel"><span class="balabel">What you get by default</span><p>Four hundred comments, read once a year in a bad mood, remembered afterwards as 'mostly positive with a couple of harsh ones'.</p></div><div class="bapanel after"><span class="balabel">What you are after</span><p>Across three years the same two requests recur: more worked examples before the case, and clearer signalling of what will be examined. Both are changes you could make in a week.</p></div></div>
+    <ol class="steps"><li>Export the comments. Three years is enough to separate a pattern from a bad section.</li><li>Ask for recurring themes with counts, not an overall verdict.</li><li>Ask specifically what students say they wanted more of. That is usually more actionable than what they disliked.</li><li>Ask what changed across years, since that tells you whether your last fix worked.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>These are open-ended student comments from three years of the same course.
+Tell me: what do students say repeatedly, and roughly how often? Separate
+things about me from things about the course design. Tell me what they ask for
+more of. Tell me what changed between years. Do not soften it, and do not give
+me an overall verdict.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Ask for direct quotes behind any theme. If it cannot produce them, the theme is invented.</li><li>Check the counts against a sample yourself. Frequency claims are the part most worth verifying.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Asking whether the evaluations are good. You will get reassurance, which is worthless. Ask what is repeated and how often.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Teaching">
+  <summary><span class="pid">T-02</span><span class="ptitle">Course prep in an evening</span><span class="pone">One session's worth of preparation, start to finish, from the material you already have.</span><span class="tags"><span class="tg">Teaching</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> When you are teaching something new next term, or inheriting a course. Not for a session you have taught ten times and know cold.</p>
+    <div class="figwrap"><svg viewBox="0 0 680 96" class="fig" aria-hidden="true"><rect x="0" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="12" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">01</text><text x="12" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Hand over the deck</text><path d="M156 48 L170 48" stroke="#009BDB" stroke-width="2"/><path d="M164 44 l6 4 -6 4" fill="#009BDB"/><rect x="176" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="188" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">02</text><text x="188" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Ask for a plan</text><path d="M332 48 L346 48" stroke="#009BDB" stroke-width="2"/><path d="M340 44 l6 4 -6 4" fill="#009BDB"/><rect x="352" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="364" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">03</text><text x="364" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Ask for questions</text><path d="M508 48 L522 48" stroke="#009BDB" stroke-width="2"/><path d="M516 44 l6 4 -6 4" fill="#009BDB"/><rect x="528" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="540" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">04</text><text x="540" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Edit hard</text></svg></div>
+    <ol class="steps"><li>Give it the slides first. Last year's deck, or the deck from whoever taught it before you. This is the step people skip and it is the one that matters most: the syllabus says what the session was about, but the deck shows the order you actually took it in, which examples you used, where you slowed down. Hand over the file itself rather than describing it.</li><li>Add the readings, the syllabus, and what you want students to be able to do by the end.</li><li>If you have evaluations for the session, add those too. Deck plus evaluations is the strongest pair you can give it: what you did, and what landed.</li><li>Ask for a session plan with timings, not a lecture script.</li><li>Ask for the three questions that will actually start a discussion, and the places it predictably stalls.</li><li>Edit hard. The first pass is a competent generic session; your judgement is what makes it yours.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Attached: last year's slides for this session, the reading, and the syllabus.
+I have eighty minutes with second-year MBAs. By the end they should be able to
+tell when a difference in means is worth acting on.
+
+First, read the deck and tell me what the session's actual spine was — the
+argument it walks through, not the slide titles. Then give me a session plan
+with timings, three opening questions that will actually start an argument,
+the two points where discussion usually stalls and how to restart it, and the
+board plan. Say which slides I should cut and why.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Did it read the deck or just the titles? Ask it what is on slide 11. If it cannot say, it did not open the file.</li><li>Do the timings add up to the session length, including the discussion you actually want?</li><li>Are the opening questions ones a student could disagree about? If every answer is the same, they are not discussion questions.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Describing the deck instead of attaching it. A summary of your slides is not your slides, and the sequencing — which is the part worth recovering — is exactly what a summary drops.</li><li>Accepting the first plan. It will be competent and slightly generic, because it does not know your students. Treat it as a draft from a capable TA who has never met the class.</li></ul></div></div>
+    <div class="shot">Screenshot slot — needs capturing</div>
+  </div>
+</details>
+
+<details class="piece" data-area="Teaching">
+  <summary><span class="pid">T-09</span><span class="ptitle">Explain a hard idea until it actually lands</span><span class="pone">Not a simpler explanation. A diagnosis of which prerequisite is missing, then several ways in, each with the point where it stops being true.</span><span class="tags"><span class="tg">Teaching</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> When you have taught something the same way for three years and the same third of the room still cannot apply it. You need to have watched people get stuck; this does not work on a topic you have never taught.</p>
+    <div class="ba"><div class="bapanel"><span class="balabel">What you get by default</span><p>“Here is a simpler explanation of regression” — the same explanation with the word ‘coefficient’ removed and a sentence about lines of best fit added.</p></div><div class="bapanel after"><span class="balabel">What you are after</span><p>“A third of them cannot apply it because they have variance as a formula and not as an intuition. Start there. Here are three ways in, and the exact point where the balance-scale analogy stops being true.”</p></div></div>
+    <ol class="steps"><li>Do not ask for a simpler explanation. You will get a vaguer one — the same content with the technical words removed, which is strictly worse, because now it is imprecise as well as hard.</li><li>Ask for the diagnosis first: what must a student already believe, or already be able to do, for an explanation of this to land? Students rarely fail at the concept itself. They fail at something two steps upstream that everyone assumes was covered.</li><li>Then ask for several explanations with genuinely different entry points — one starting from a worked example, one from the problem that made somebody invent this in the first place, one from what visibly goes wrong when you get it wrong.</li><li>Ask for analogies and, for each one, exactly where it breaks down. Every teaching analogy is true for two steps and then starts lying. The breaking point is not a flaw to be hidden: it is usually where the real content of the concept lives, and teaching it is what stops a room believing something adjacent to the truth.</li><li>Ask what the most common wrong answer is, and what someone would have to believe for that answer to look right. Then explain to that belief, rather than to a blank slate.</li><li>Pick one. You are not using all of these — you are choosing the one that fits this room, and keeping the others for office hours.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>I teach [concept] to second-year MBAs. Most have had one statistics course and
+have not touched calculus in a decade. Every year about a third of the room
+nods along in the session and then cannot apply it on the exam.
+
+Do not give me a simpler explanation. Give me a diagnosis first.
+
+1. What must a student already believe, or be able to do, for an explanation of
+   this to land? List the prerequisites and say which one is most often the
+   piece that is actually missing.
+2. Then three explanations with genuinely different entry points: one starting
+   from a worked example, one from the problem that made someone invent this,
+   one from what goes wrong if you get it wrong.
+3. Three analogies, and for each one the exact point where it breaks down and
+   starts misleading people.
+4. The most common wrong answer students give — and what someone would have to
+   believe for that answer to seem correct.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Work out the analogy's breaking point yourself before you use it in class. If you cannot see where it breaks, do not teach it: you are the one being misled.</li><li>The diagnosis should name a prerequisite you recognise from office hours. If it names something no student of yours has ever struggled with, say so and ask again — it is guessing at a generic class.</li><li>Try the explanation on one person before you try it on the room. A colleague outside your field is the better test, because they cannot fill in your gaps for you.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Asking for 'simpler' and taking what comes back. Simpler means fewer prerequisites, not fewer syllables, and the default reading of the word is the second one.</li><li>Using an analogy without teaching its breaking point. You end up with a confident room that believes something nearly true, which is considerably harder to fix than a confused room that knows it is confused.</li><li>Generating six explanations and using all six. The room does not need your options; it needs your choice.</li><li>Assuming the explanation was the problem. Sometimes the concept genuinely needs a prerequisite you cannot fit in the session, and the honest move is to say so and point them somewhere, not to explain harder.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Teaching">
+  <summary><span class="pid">T-10</span><span class="ptitle">Check your syllabus against the actual calendar</span><span class="pone">Every date, deadline and session number in your syllabus, checked against the real academic calendar before two hundred students find the one that is wrong.</span><span class="tags"><span class="tg">Teaching</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> The week before you post the syllabus, and again any time you move a session. Also on a syllabus you inherited, where the dates are from a year that has a different shape.</p>
+    <div class="figcheck"><span class="balabel">Before you trust it</span><ul><li>Spot-check three of the dates yourself against the registrar's calendar. You are checking that it used the calendar you gave it rather than one it already believed, and three is enough to tell.</li><li>Confirm the session count. If it says the numbers match, count the rows in your own schedule table once. This is the error that is most embarrassing and easiest to verify.</li><li>Any date it reports that you did not paste in is a date to distrust immediately. There should be no new dates in the output.</li></ul></div>
+    <ol class="steps"><li>Paste in the real academic calendar first: term start and end, every holiday and recess, reading days, the final exam window. Do not skip this and do not let it supply the dates. It does not know when Columbia's spring break falls this year, and if you do not tell it, it will produce dates that look entirely plausible and are wrong.</li><li>Say which days of the week the class meets and how many sessions there are supposed to be. Most syllabus errors are an off-by-one in that count.</li><li>Then give it the syllabus and ask for the audit, not for an opinion on the syllabus. You are asking a question with right answers: does session 11 fall on a day the University is open, and is there a session 11 at all.</li><li>Ask for every reference to a date, a week number, or a session number to be pulled out and listed, including the ones buried in prose rather than sitting in the table. Those are the ones that go stale when you move a session, because you only remembered to update the table.</li><li>Ask it to flag deadlines that are technically valid but unkind — due the Monday after a recess, or three things due in the same week — separately from the ones that are simply impossible. You will fix the second list and decide about the first.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Here is the academic calendar for this term. Treat it as the only authority on
+dates; do not use anything you think you know about this university's calendar.
+
+  Term begins: [date]
+  Term ends: [date]
+  No classes: [dates, with the reason for each]
+  Reading days: [dates]
+  Final exam period: [dates]
+
+The class meets [days] and there should be [n] sessions.
+
+Attached is my syllabus. Audit it against that calendar and report:
+
+1. Every date, week number and session number that appears anywhere in the
+   document, including in prose rather than in the schedule table, with where
+   each one appears.
+2. Any session scheduled on a day the University is closed, or on a day of the
+   week this class does not meet.
+3. Whether the number of sessions in the schedule matches the number above, and
+   if not, where the discrepancy is.
+4. Anything referred to in the text that does not exist in the schedule, or the
+   reverse — a problem set mentioned in the grading section with no due date, a
+   reading listed with no session.
+5. Separately: deadlines that are possible but hard on students, such as
+   anything due immediately after a recess, or weeks with more than one
+   deliverable.
+
+For each problem, quote the line it is in. Do not rewrite the syllabus.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Spot-check three of the dates yourself against the registrar's calendar. You are checking that it used the calendar you gave it rather than one it already believed, and three is enough to tell.</li><li>Confirm the session count. If it says the numbers match, count the rows in your own schedule table once. This is the error that is most embarrassing and easiest to verify.</li><li>Any date it reports that you did not paste in is a date to distrust immediately. There should be no new dates in the output.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Not giving it the calendar, because it feels like something it ought to know. It will produce a confident audit against an invented term. This single omission is the difference between a useful check and an actively harmful one.</li><li>Asking it to fix the syllabus rather than audit it. You get back a clean document with silently changed dates, and now you have to check all of them instead of the four it flagged.</li><li>Running it on the schedule table only. The deadline that contradicts the table is almost always the one written into a paragraph four pages earlier.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Teaching">
+  <summary><span class="pid">T-11</span><span class="ptitle">Attack your own exam before the students do</span><span class="pone">Your own exam, read by something trying to beat it rather than trying to pass it — before a room of people with the same incentive gets there.</span><span class="tags"><span class="tg">Teaching</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> A week before the exam goes out, when there is still time to rewrite a question. Also on any exam you have reused for more than two years, because the holes are the reason it keeps getting reused quietly well.</p>
+    <div class="ba"><div class="bapanel"><span class="balabel">What you get by default</span><p>“This is a well-constructed exam that covers the key concepts. Question 4 might benefit from clearer wording.”</p></div><div class="bapanel after"><span class="balabel">What you are after</span><p>“Questions 2, 6 and 9 are answerable from the answer options alone without reading the case. Question 7 has two defensible answers and I can write the justification for each. Question 11 depends on getting 10 right, so one error costs twelve points.”</p></div></div>
+    <ol class="steps"><li>Give it the exam and the materials a student would have had — the readings, the slides, the cases. It cannot judge whether a question is answerable without the case if it has never seen the case.</li><li>First, have it sit the exam cold, before you tell it anything about what you intended. Then read its answers against your key. Where it answers something other than what you meant to ask, the question asks something other than what you meant. That gap is the finding, and it is worth more than any critique.</li><li>Then ask the adversarial pass: which questions can be answered without the material, from the shape of the options or from general knowledge. Multiple choice leaks this way constantly — the longest option, the only one with a hedge in it, the one that is not an absolute.</li><li>Ask which questions have a second defensible answer, and make it write the justification a student would submit. If the justification is any good, you have a regrade request coming and you should rewrite the question rather than win the argument.</li><li>Ask for dependency chains: which questions become unanswerable, or wrong by inheritance, if an earlier one goes wrong. One mistake in part (a) should not cost all twelve points.</li><li>Last, the arithmetic. Do the points sum to the stated total, is the time plausible for the amount of reading, and does the weighting match what the syllabus promised. This is dull and it is also the complaint you will actually receive.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Attached is an exam I am about to give, plus the readings and slides the
+students had. [Attach the key separately, or withhold it for step 1.]
+
+First: sit the exam. Answer every question as a well-prepared student would,
+using only the attached materials. Do not ask me what I intended and do not
+look for the trick. Just answer it.
+
+Then, once you have answered it:
+
+1. Which questions could you have answered without the readings — from general
+   knowledge, or from the structure of the answer options alone? Say which cue
+   gave it away.
+2. Which questions have more than one defensible answer? For each, write the
+   regrade request a smart student would submit, as persuasively as you can.
+3. Which questions depend on an earlier answer being correct? How many points
+   does a single early mistake cost?
+4. Where is the wording ambiguous in a way that changes what is being asked —
+   not merely inelegant.
+5. Do the points add up to the stated total, and is the stated time realistic
+   for the volume of reading and writing required?
+
+Rank everything by how likely it is to cause a problem on the day.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Compare its cold answers to your key question by question. A question you both get right tells you nothing; the disagreements are the entire point of the exercise.</li><li>Read the regrade requests it drafted and decide honestly whether you could refuse one. If you would have to argue, rewrite the question — you will be having that argument with a person instead, and at scale.</li><li>Check the points arithmetic yourself with a calculator. It is the one item on this list that is pure arithmetic, and it is the one students notice within four minutes.</li><li>If it finds nothing on a reused exam, be suspicious rather than reassured, and give it the actual student materials if you did not. An exam with no weaknesses is rarer than an incomplete check.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Telling it the answer key before it sits the exam. Once it knows what you meant, it reads the questions the way you do, and the whole diagnostic is lost. Withhold the key until after step 1.</li><li>Treating its performance as a prediction of student performance. It is not a student and the score means nothing. What matters is which question it read differently from how you wrote it.</li><li>Rewriting every flagged question. Some ambiguity is the exam doing its job, and some questions should be hard. Fix the ones where the ambiguity is about what is being asked rather than about what the answer is.</li><li>Doing this the night before. The finding you most need is the one that takes a day to fix, and the whole value is having that day.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Teaching">
+  <summary><span class="pid">T-12</span><span class="ptitle">Calibrate grading across your TAs</span><span class="pone">Find the places your rubric does not actually decide anything — before three graders discover them separately on two hundred students.</span><span class="tags"><span class="tg">Teaching</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> Before grading starts, on the first assignment of the term, with every grader in the room for an hour. Running it after the grades are out turns it into an appeal process instead of a fix.</p>
+    <div class="figcheck"><span class="balabel">Before you trust it</span><ul><li>The rewritten criterion has to be usable at speed. Read it and ask whether a tired grader at answer 140 could apply it in four seconds. If it needs re-reading, it will not survive contact with the pile.</li><li>Check it did not quietly lower the bar. Rubrics get more consistent by becoming less demanding, and that is not the trade you are making.</li><li>Re-score the same eight. A narrower spread is the only evidence that any of this worked.</li><li>If you do want to paste in an actual student answer, strip the name and anything identifying first, and know what your institution permits before you do — see F-04. The method above is built to work without that step for exactly this reason.</li></ul></div>
+    <ol class="steps"><li>Pick six to eight real answers that span the range, including two you found genuinely hard to place. The hard ones are the whole point; a set of clear passes and clear fails will calibrate nothing because nobody disagrees about those.</li><li>Have every grader score all of them independently, without discussion, and write one sentence of reason for each. Collect the scores before anyone says anything out loud, or the most confident person in the room sets the anchor.</li><li>Now bring in the model, and notice what you are asking it to do. You are not asking it to grade. You are handing it your rubric and the pattern of disagreement — 'on answer 4 the scores were 7, 9 and 9; on answer 6 they were 5, 8 and 6' — and asking which rubric language let that happen. Put that way, it needs the rubric and the numbers, not the student work.</li><li>Ask it for the specific wording that would have resolved each disagreement, and for the distinction the rubric is silently relying on. Almost always it is one word doing too much work: 'thorough', 'demonstrates understanding', 'well-supported'.</li><li>Rewrite the rubric, then write the thing that actually makes grading consistent: an anchor set. One real answer at each grade level, with two sentences saying why it sits there rather than one band up. Graders use anchors; they do not re-read rubrics at answer 90.</li><li>Re-score the same eight answers against the rewritten rubric. If the spread has not narrowed, the rubric is not the problem and you should go and look at what the graders think the assignment is for.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>I am calibrating three TAs before they grade 200 of these. Attached is my
+rubric and the assignment prompt. I am not sending you the student answers.
+
+Here is how my three graders scored eight sample answers independently:
+
+  Answer 1: 8, 8, 9        Answer 5: 6, 6, 7
+  Answer 2: 5, 9, 7        Answer 6: 9, 5, 8
+  Answer 3: 9, 9, 9        Answer 7: 4, 4, 5
+  Answer 4: 7, 9, 9        Answer 8: 7, 8, 5
+
+1. Which rubric criteria are most likely to have produced the wide spreads on
+   2, 4, 6 and 8? Quote the exact rubric language you suspect.
+2. For each, what distinction is the rubric relying on without stating it, and
+   what wording would make the decision mechanical instead of a judgement call?
+3. Where do two criteria overlap, so that one strength gets credited twice and
+   one weakness punished twice?
+4. Which band boundary is doing the most damage — the one where a grader has to
+   decide between adjacent grades with no stated test?
+
+Give me rewritten language for the three worst criteria. Keep my standards
+where they are; I am trying to state them, not lower them.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>The rewritten criterion has to be usable at speed. Read it and ask whether a tired grader at answer 140 could apply it in four seconds. If it needs re-reading, it will not survive contact with the pile.</li><li>Check it did not quietly lower the bar. Rubrics get more consistent by becoming less demanding, and that is not the trade you are making.</li><li>Re-score the same eight. A narrower spread is the only evidence that any of this worked.</li><li>If you do want to paste in an actual student answer, strip the name and anything identifying first, and know what your institution permits before you do — see F-04. The method above is built to work without that step for exactly this reason.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Asking it to grade the answers. Then you have outsourced the judgement and still have three graders who disagree, because none of them has changed how they read.</li><li>Discussing the eight answers before everyone has scored them. The disagreement is the data, and a conversation destroys it in about ninety seconds.</li><li>Calibrating on easy answers. Everyone agrees, everyone feels calibrated, and the rubric fails on exactly the answers it was supposed to help with.</li><li>Rewriting the rubric and not writing the anchors. The rubric is what you defend to a student; the anchor set is what graders actually use.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Teaching">
+  <summary><span class="pid">T-13</span><span class="ptitle">Make the AI answer the floor, not the secret</span><span class="pone">Generate the AI answer yourself, publish it as the benchmark, and grade what students add to it.</span><span class="tags"><span class="tg">Teaching</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> On an assignment where you have stopped believing the submissions are unassisted, and where the skill you actually want is judgement rather than production. Not for a first assignment, and not where producing the thing is itself the thing being learnt.</p>
+    <div class="ba"><div class="bapanel"><span class="balabel">What you get by default</span><p>Students use AI quietly, you grade work you cannot attribute, and everyone spends the term pretending otherwise.</p></div><div class="bapanel after"><span class="balabel">What you are after</span><p>The AI answer is handed out with the assignment, with the prompt that produced it. The grade is for what they added to it, and nobody has any reason to hide anything.</p></div></div>
+    <ol class="steps"><li>Generate the benchmark yourself, with a good model and a serious prompt, and make it as strong as you can. This is the step people get wrong. A weak benchmark is worse than none: students clear it without thinking, learn that the machine is stupid, and the exercise reads as a trick.</li><li>Publish the prompt alongside the answer. It costs you nothing, it is reproducible in thirty seconds by any student who wants to check, and withholding it makes the whole exercise look rigged.</li><li>Rewrite the task. It is no longer 'answer this'. It is: say where this answer is wrong, thin, or generic; then produce something better; then show your working on what better means.</li><li>Rewrite the rubric to match, because the old one will quietly reward polish. Credit goes to the diagnosis, to what was added, and above all to anything the benchmark could not have had — the class discussion, their own data, a local case, a reading that was not in the prompt.</li><li>Require at least one thing the benchmark did not attempt at all, not merely did worse. Otherwise the benchmark becomes a ceiling: weaker students anchor on it and hand back a tidied version, which is a real failure mode and the main argument against doing this.</li><li>Regenerate it next year. The benchmark gets better every cycle, which is uncomfortable and is also the most honest thing about the exercise. See T-03 for the wider question of what an assessment is now measuring.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Two prompts, in this order.
+
+First, to generate the benchmark — be demanding:
+
+  Here is an assignment I set second-year MBAs. Produce the strongest answer
+  you can, at the length I have specified. Do not hedge, do not pad, do not
+  write a survey of considerations. Take a position and defend it.
+
+Then, with that answer in hand:
+
+  Here is my assignment, and the AI-generated answer I am going to hand to
+  students as the benchmark they must beat.
+
+  1. Where is this answer genuinely weak — not stylistically, but wrong,
+     unsupported, or generic in a way that matters?
+  2. What could a student bring that this answer structurally could not: our
+     class discussion, their own experience, data it has no access to?
+  3. Draft a rubric that scores the diagnosis and the addition, not the final
+     artifact. Tell me where my existing rubric would still reward polish.
+  4. What will the weakest third of the class do with this, and how do I stop
+     them simply tidying it up?</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Try to beat your own benchmark in twenty minutes. If you can, it is too weak to set as a floor — regenerate it with a better prompt.</li><li>Read the rubric and ask what it would give a submission that is a cleaner version of the benchmark with nothing new in it. If that scores well, the rubric has not moved.</li><li>Tell students plainly what this is and why. The exercise only works if they believe you are not setting a trap, and the version where you do not explain it reliably produces a complaint.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Generating a deliberately mediocre benchmark so the class can beat it. They can tell, and you have taught them that the tool is weak at the exact moment they are about to find out otherwise.</li><li>Grading the final artifact anyway. The whole design turns on grading the delta, and a rubric that still scores the output rewards whoever started from the best benchmark.</li><li>Using it where producing the thing is the learning. A first-year student who has never written the analysis does not benefit from editing one.</li><li>Assuming it generalises. This works for argument, analysis and judgement. It does not work for anything where the point is that you can do it yourself from nothing.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Teaching">
+  <summary><span class="pid">T-14</span><span class="ptitle">Turn optional readings into something students will actually use</span><span class="pone">A short spoken orientation to each optional reading — what it argues, why it is on the list, what to look for — so students can decide whether to read it.</span><span class="tags"><span class="tg">Teaching</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> For the optional list nobody opens. Most useful in a course with commuting students, and for readings that are important but forbidding enough that the title alone sells nothing.</p>
+    <div class="figwrap"><svg viewBox="0 0 680 96" class="fig" aria-hidden="true"><rect x="0" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="12" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">01</text><text x="12" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Summarise the reading</text><path d="M156 48 L170 48" stroke="#009BDB" stroke-width="2"/><path d="M164 44 l6 4 -6 4" fill="#009BDB"/><rect x="176" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="188" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">02</text><text x="188" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Edit the script yourself</text><path d="M332 48 L346 48" stroke="#009BDB" stroke-width="2"/><path d="M340 44 l6 4 -6 4" fill="#009BDB"/><rect x="352" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="364" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">03</text><text x="364" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Render to audio</text><path d="M508 48 L522 48" stroke="#009BDB" stroke-width="2"/><path d="M516 44 l6 4 -6 4" fill="#009BDB"/><rect x="528" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="540" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">04</text><text x="540" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Post it with the reading</text></svg></div>
+    <ol class="steps"><li>Be clear about what you are making, because this decides whether it is allowed. You are not making an audiobook of the article. You are recording your own short orientation to it: the argument, the reason it is on your list, the one thing to watch for. That is your writing about the reading, which is a different object from the reading.</li><li>Ask for the summary in the register of someone speaking, not writing. Written prose read aloud is unlistenable — no subordinate clauses three deep, no parenthetical asides, short sentences, and the argument stated before it is qualified.</li><li>Give it your framing, not just the paper. Why this reading is on your list, what it connects to in the course, and where you disagree with it. Without that you get a competent abstract, which the students already have at the top of the paper.</li><li>Edit the script yourself before it goes anywhere near a voice. It is three hundred words; it will take you four minutes; it is the only part of this where your judgement is doing the work.</li><li>Render it. On a Mac you need no account and no upload: save the script as a text file and run the command below in Terminal. It produces a playable file in a few seconds. Any text-to-speech service works too — but if you use one, you are uploading your script, so check F-04 first.</li><li>Post it next to the reading, not on its own page. An audio file in a folder called Audio gets opened once.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>You are writing a script I will read aloud, or have read aloud, in about three
+minutes. Roughly 350 words.
+
+The reading is attached. It is optional on my syllabus for a second-year MBA
+elective on [topic]. I put it on the list because [reason]. It connects to
+[session] and I disagree with it about [point].
+
+Write for the ear:
+
+- State what the paper argues in the first two sentences. Do not build up to it.
+- Short sentences. No nested clauses, no parentheses, no 'as we will see'.
+- Say why it is on my list, in my framing above, not in the paper's own terms.
+- Give them one thing to watch for while reading, and one thing the paper does
+   not do that they should not expect from it.
+- End by telling them who should read the whole thing and who can stop here.
+
+Do not summarise section by section. Do not reproduce the paper's tables,
+examples or passages at length — this is my orientation to it, not a substitute
+for it.</pre></div><div class="prompt cmd"><span class="plabel">The command</span><pre>say -o session4-reading.m4a --data-format=aac -f script.txt</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Listen to the whole thing once. You will catch the sentence that works on the page and collapses out loud, and there is always one.</li><li>Check it is your take and not the abstract reworded. If a student who had read the abstract would learn nothing new in three minutes, it is not worth posting.</li><li>Confirm it says who can stop here. The entire purpose is helping someone decide, and a summary that implies everyone must read it has failed at its one job.</li><li>Check the claims about the paper are actually in the paper. A confident spoken summary of an argument the author did not make is harder to correct than a written one, because nobody can skim back.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Making an audio version of the article itself. That is a reproduction of someone else's work and a different conversation entirely — if what you want is the reading in audio form, that goes through the library, not through you.</li><li>Recording the script unedited. The thing that makes this worth doing is that it is your orientation; unedited, it is a generated abstract with a voice on it, and students can tell within fifteen seconds.</li><li>Doing all twenty readings in one afternoon. Do the four you most wish people would read, see whether anyone plays them, and then decide.</li><li>Treating it as an accessibility measure. It is a good thing to have and it is not a substitute for actual accessible materials, which have their own requirements.</li></ul></div></div>
+    <div class="shot">Screenshot slot — needs capturing</div>
+  </div>
+</details>
+
+<details class="piece" data-area="Teaching">
+  <summary><span class="pid">T-15</span><span class="ptitle">Find what the class got wrong, and put it on one slide</span><span class="pone">Item-level responses to a dashboard, the dashboard to the belief that produced the wrong answers, and that to a single slide you show at the next session.</span><span class="tags"><span class="tg">Teaching</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> The evening after an assignment is graded, while it still matters to them. Three weeks later it is an interesting chart and nobody in the room can remember what question 7 said.</p>
+    <div class="figwrap"><svg viewBox="0 0 680 96" class="fig" aria-hidden="true"><rect x="0" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="12" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">01</text><text x="12" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Export item-level</text><path d="M156 48 L170 48" stroke="#009BDB" stroke-width="2"/><path d="M164 44 l6 4 -6 4" fill="#009BDB"/><rect x="176" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="188" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">02</text><text x="188" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Dashboard, run locally</text><path d="M332 48 L346 48" stroke="#009BDB" stroke-width="2"/><path d="M340 44 l6 4 -6 4" fill="#009BDB"/><rect x="352" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="364" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">03</text><text x="364" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Name the misconception</text><path d="M508 48 L522 48" stroke="#009BDB" stroke-width="2"/><path d="M516 44 l6 4 -6 4" fill="#009BDB"/><rect x="528" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="540" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">04</text><text x="540" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">One slide</text></svg></div>
+    <ol class="steps"><li>Export the item-level responses, not the totals. This is where most people stop without realising there was further to go: the gradebook gives you a score per student, and a score per student cannot tell you anything. You want each student's answer to each question, which in most systems is a separate export called something like item analysis or student analysis.</li><li>Do not upload it. A gradebook export is an education record with names attached. Describe its shape instead and have it write the script, which you run on your own machine — the same method as R-12, and for a more serious reason here.</li><li>Ask the dashboard for one thing above all: for every question the class did badly on, the distribution of the wrong answers. Not how many got it wrong — which wrong answer they gave. That is the entire diagnostic and it is the number nobody looks at.</li><li>Read the clustering. If one wrong answer took 40% of the class, there is a specific belief doing that, and it is teachable. If the wrong answers are scattered evenly, the question was unclear and the problem is yours rather than theirs — that is a T-11 finding, not a teaching one. Treating these two the same is the main way this exercise goes wrong.</li><li>Now ask the question that turns data into a session: what would someone have to believe for that specific wrong answer to look right? You are after the reasoning, not the error. See T-09 — this is the same move, except that here you have evidence instead of a guess.</li><li>Then the slide. One slide, and it does not re-explain the right answer. It shows the tempting wrong answer, names in one line why it is tempting, and shows the single place it breaks. The students who need it already heard the correct version once; repeating it louder is not a plan.</li><li>Look at who, for the two patterns that need different responses: the student missing easy questions and getting hard ones right is rushing or disengaged; the student missing everything is lost. And if a misconception concentrates in one section, that is a fact about the teaching, not about those students.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Two prompts, in this order.
+
+First, for the dashboard — I am not sending you the file:
+
+  I have an item-level export from a 60-student assignment that I cannot share.
+  Its shape:
+
+    one row per student per question
+    student_id   chr, anonymised
+    section      chr: A | B | C
+    question     int 1-15
+    response     chr, the option they chose
+    correct      chr, the correct option
+    points       num
+
+  Write me a single self-contained HTML page I can open locally. For each
+  question: percent correct, and the full distribution of the wrong answers
+  with the most-chosen wrong answer named explicitly. Flag separately the
+  questions where one wrong answer took more than 25% of the class, and the
+  questions where wrong answers were spread roughly evenly.
+
+  Then by student: who missed questions the class mostly got right, and who
+  missed questions across the board. Use the anonymised id only.
+
+  Then by section, so I can see whether anything concentrates in one.
+
+Then, with the result in front of me:
+
+  On question 7, 41% of the class chose [the wrong answer]. The correct answer
+  is [x]. Here is the question and the material they had.
+
+  1. What would a student have to believe for that answer to look right? Give
+     me the reasoning, not the error.
+  2. Where exactly does that belief break down — the narrowest point, not a
+     general explanation of the topic.
+  3. Draft one slide: a headline, the tempting answer, one line on why it is
+     tempting, and the single case where it fails. Do not re-explain the
+     correct method; they have heard it.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Hand-check two of the counts against the export. You are confirming the script read the columns the way you described them, and a transposed response column produces a dashboard that is confidently wrong throughout.</li><li>For every question it flags, decide which kind it is before you build anything: a clustered wrong answer is a misconception to teach, a scattered one is a question to rewrite.</li><li>Read the slide as a student who got it wrong. Does it explain why they thought what they thought, or does it just assert the right answer again?</li><li>No student identifier goes on a slide, and nothing that would let the room work out who. The class-level number is the point; the individual view is for you.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Looking at the score distribution and stopping. It tells you the assignment was hard, which you knew by 9pm on grading night, and nothing about what to do on Tuesday.</li><li>Uploading the gradebook because it is quicker. It has names in it. Describe the shape and run the script yourself; it costs you about four minutes.</li><li>Making six slides. You have ten minutes at the start of a session and the attention for one idea. Pick the misconception that cost the most marks and leave the rest for office hours.</li><li>Blaming the class for a question that was broken. The even spread of wrong answers is the tell, and the dashboard will show it to you if you ask for it.</li><li>Showing it weeks later. The slide only works while they can still remember choosing that answer.</li></ul></div></div>
+    <div class="shot">Screenshot slot — needs capturing</div>
+  </div>
+</details>
+
+<details class="piece" data-area="Teaching">
+  <summary><span class="pid">T-16</span><span class="ptitle">Give every student real feedback without writing it from scratch</span><span class="pone">A bank of real comments you write once, assembled per student by a script, with one line each that is genuinely about them.</span><span class="tags"><span class="tg">Teaching</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> On any assignment where the class is large enough that honest individual feedback has quietly become impossible, which is the point at which most people switch to three generic sentences and feel bad about it.</p>
+    <div class="ba"><div class="bapanel"><span class="balabel">What you get by default</span><p>“A well-organised response that demonstrates good understanding of the material. Consider developing your argument further.” — three sentences that would fit any submission in the pile, and which every student in the room will discover they also received.</p></div><div class="bapanel after"><span class="balabel">What you are after</span><p>Two paragraphs naming the exact misconception, written by you once and reused honestly — plus one line quoting their own sentence back to them and saying what to do differently on the next assignment.</p></div></div>
+    <ol class="steps"><li>Start from the item analysis in T-15. You already know the five or six things that actually went wrong, with evidence. That list is the skeleton of every comment you are about to write.</li><li>Write the comment bank yourself — one real paragraph per error, naming the misconception and saying what to do about it. This is where a model helps most and most safely, because the input is the misconception, not a student: you are drafting class-level explanations, and nobody's work goes anywhere.</li><li>Make it feed forward. A paragraph that catalogues what went wrong changes nothing; a paragraph that says what to do differently on the next assignment is the only part anyone acts on. Write the bank in that register or it is a post-mortem with better formatting.</li><li>The assembly is mechanical, so treat it that way: a short script maps each student's missed items to the comments that apply and writes one file per student. No submission is uploaded anywhere, which is the point — this is the same local-execution method as R-12 and it matters more here.</li><li>Then the one line that is about them. This is the part that cannot be automated and the part that makes the rest honest. It has to quote something they actually wrote. If you want help with it, do it one submission at a time with the work in front of you — and know what your institution permits before any student work goes into a model. See F-04.</li><li>Lead with that line, not with the bank. Opening with a paragraph they can tell is shared tells them exactly how much attention they got, and nothing after it gets read.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Two prompts, and notice that neither of them contains student work.
+
+First, to write the bank:
+
+  On question 7, 41% of my class chose [wrong answer]; the correct answer is
+  [x]. The belief producing it is [the misconception, from T-15].
+
+  Write me a feedback paragraph for a student who made this error. Name what
+  they were probably thinking, say precisely where it breaks, and end with what
+  to do differently on the next assignment — which is [brief description].
+
+  Write it as something I would say, not as a rubric line. Four sentences.
+  No praise sandwich, no 'consider developing this further'.
+
+Then, to assemble:
+
+  Here is a CSV of which students missed which questions, by anonymised id,
+  and a folder of numbered comment paragraphs. Write me a script that produces
+  one text file per student containing the comments that apply to them, in
+  question order, with a blank line at the top for me to write in.
+
+  Do not generate any comment text. Only assemble what is there.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Every factual claim about what a student did has to be traceable to their submission. If you cannot place a sentence, cut it — a fluent comment about an argument they did not make is worse than no comment, and it is in writing under your name.</li><li>Read three at random as the student would. Does it tell them what to do next, or only what went wrong?</li><li>Check that two students who made different mistakes got visibly different feedback. If they did not, the bank is too coarse to be worth the exercise.</li><li>Write the strongest and the weakest submissions yourself, entirely. Those two students are the ones most certain to read every word, and for opposite reasons.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Generating free-form comments per student from their submissions. Fluent, individual, and subtly wrong, at scale, with your name on all of it — and the student acts on it. This is the failure this whole design exists to avoid.</li><li>Letting it praise. It will open with something warm and unearned, exactly as it does with letters of recommendation (C-01), and students read generic praise as evidence that nobody looked.</li><li>Shipping the bank with no personal line. They compare notes within the hour, and identical feedback is worse than brief feedback.</li><li>Writing it as a post-mortem. Feedback on work already graded only matters if it changes the next piece of work, and almost nobody writes it that way.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Career">
+  <summary><span class="pid">C-01</span><span class="ptitle">Draft a letter of recommendation</span><span class="pone">A real letter from your notes and the candidate's CV, in your voice, that does not read as generic.</span><span class="tags"><span class="tg">Career</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> For the fifth letter of the season, and the ones where you know the person well but cannot find the time. Not for a candidate you barely know: the thin letter is the honest signal, and it should stay thin.</p>
+    
+    <ol class="steps"><li>Give it the CV, the job, and your own notes about the person, including the specific things you have seen them do.</li><li>Give it two letters you have written before, so it has your voice rather than the genre's.</li><li>Ask for a draft that uses your specific observations as evidence, not adjectives.</li><li>Rewrite the opening and closing yourself. Those are the parts a reader weighs most and the parts that sound most borrowed.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Here is a candidate's CV, the position, and my notes on working with them.
+Attached are two letters I wrote previously, so you can see how I write.
+Draft a letter. Use my specific observations as the evidence; do not
+substitute adjectives for examples. Where my notes are too thin to support a
+claim, leave a gap and tell me what you need rather than inventing something.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Every claim should trace to something you actually observed. If you cannot place where a sentence came from, cut it.</li><li>Read it as the committee will. Would this distinguish the candidate from anyone else in the pile?</li></ul></div><div><h4>What goes wrong</h4><ul><li>Letting it fill gaps with warmth. A letter full of strong adjectives and no incidents reads as a weak letter to anyone who reads letters for a living. Asking it to flag the gaps rather than paper over them is the whole trick.</li></ul></div></div>
+    <div class="shot">Screenshot slot — needs capturing</div>
+  </div>
+</details>
+
+<details class="piece" data-area="Career">
+  <summary><span class="pid">C-02</span><span class="ptitle">Turn your CV into a research statement</span><span class="pone">Fifteen years of work stated as an argument rather than a list.</span><span class="tags"><span class="tg">Career</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> For a promotion file, a job application, a grant, or a faculty page that is five years out of date. Also useful when you have lost the thread of what your work is about.</p>
+    <div class="ba"><div class="bapanel"><span class="balabel">What you get by default</span><p>Fifteen years of papers in reverse chronological order, grouped by topic, each line a title and a journal.</p></div><div class="bapanel after"><span class="balabel">What you are after</span><p>One argument you have been making since 2011, stated in a paragraph, with the papers as evidence for it rather than as the subject of it.</p></div></div>
+    <ol class="steps"><li>Give it the full CV, the papers themselves if you have them, and who the statement is for.</li><li>Ask what the through-line is, before you ask for prose. The answer is often not what you would have said.</li><li>Push back. The first through-line tends to be the obvious topical one rather than the real intellectual one.</li><li>Then ask for the statement, built on the through-line you settled on.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Here is my CV and my six most cited papers. Before writing anything, tell me
+what you think the through-line of this work is, and give me two alternative
+readings of it. Be specific about which papers support each reading, and tell
+me which papers do not fit the story at all.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Does the through-line account for the work you care most about, or only the most cited?</li><li>Ask which papers do not fit. That answer is often the most useful thing in the exercise.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Asking for the statement first. You get competent prose organised around whatever topic appears most often, which is a description of your CV rather than an argument about your work.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Admin and email">
+  <summary><span class="pid">A-01</span><span class="ptitle">Answer routine email in your own voice</span><span class="pone">Drafting the replies that do not need you, and queueing the ones that do.</span><span class="tags"><span class="tg">Admin and email</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> For scheduling, routine requests, acknowledgements and the fourth polite decline this week. Never for anything sensitive: pay, promotion, a complaint, or bad news.</p>
+    <div class="figwrap"><svg viewBox="0 0 680 96" class="fig" aria-hidden="true"><rect x="0" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="12" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">01</text><text x="12" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Hand it the batch</text><path d="M156 48 L170 48" stroke="#009BDB" stroke-width="2"/><path d="M164 44 l6 4 -6 4" fill="#009BDB"/><rect x="176" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="188" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">02</text><text x="188" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">It sorts</text><path d="M332 48 L346 48" stroke="#009BDB" stroke-width="2"/><path d="M340 44 l6 4 -6 4" fill="#009BDB"/><rect x="352" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="364" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">03</text><text x="364" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">Drafts the routine</text><path d="M508 48 L522 48" stroke="#009BDB" stroke-width="2"/><path d="M516 44 l6 4 -6 4" fill="#009BDB"/><rect x="528" y="18" width="150" height="60" fill="none" stroke="#2FB3EA" stroke-width="2"/><text x="540" y="44" fill="#6BCCF5" font-size="11" font-weight="700" font-family="Arial">04</text><text x="540" y="62" fill="#D8F2FD" font-size="12" font-family="Arial">You read each one</text></svg></div>
+    <ol class="steps"><li>Give it a batch of emails and ask it to sort them: which need you, which are routine, which need no reply.</li><li>For the routine ones, ask for drafts in your voice, having given it examples of how you actually write.</li><li>Read every draft before sending. Every single one.</li><li>The sorting is often worth more than the drafting.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Here are twenty emails from this morning. Sort them into: needs me
+personally, routine and I will draft a reply, and no reply needed. For the
+routine ones, draft a short reply in my voice — I have attached ten emails I
+wrote so you can match it. Keep them to three sentences. Flag anything that
+looks sensitive and do not draft those at all.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Read every draft. A reply sent in your name is from you regardless of who typed it.</li><li>Check the sorting, not just the drafts. A misfiled sensitive email is the real risk.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Letting it draft something sensitive because you did not notice what the email was really about. The instruction to flag rather than draft is load-bearing; keep it in the prompt.</li></ul></div></div>
+    <div class="shot">Screenshot slot — needs capturing</div>
+  </div>
+</details>
+
+<details class="piece" data-area="Admin and email">
+  <summary><span class="pid">A-02</span><span class="ptitle">Turn meeting notes into the memo</span><span class="pone">Raw notes to the thing the committee actually reads.</span><span class="tags"><span class="tg">Admin and email</span><span class="tg lvl">Start</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> After any meeting you chaired where people need to know what was decided. Most useful when your notes are fragmentary and a week old.</p>
+    <div class="ba"><div class="bapanel"><span class="balabel">What you get by default</span><p>Three pages of half-sentences and arrows, two names you can no longer attach to anything, and a box drawn around something that mattered at the time.</p></div><div class="bapanel after"><span class="balabel">What you are after</span><p>Four decisions with who made them, three open questions with an owner each, five actions with names and dates. The discussion itself in one paragraph at the end.</p></div></div>
+    <ol class="steps"><li>Give it the notes as they are. Do not tidy them first; that is the work you are trying to avoid.</li><li>Say who it is for and what they need to do, which determines what gets cut.</li><li>Ask for decisions first, then open questions, then actions with owners. Discussion goes last or not at all.</li><li>Check the decisions against your memory before sending. That is the part people will act on.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Here are my raw notes from a committee meeting I chaired. Turn them into a
+summary for the members. Lead with what was decided. Then open questions.
+Then actions with an owner and a date for each. Leave out discussion that did
+not lead anywhere. If my notes are ambiguous about whether something was
+decided or only discussed, flag it rather than choosing.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Verify every decision. A memo that records a decision that was not made causes real problems.</li><li>Check that every action has a named owner. Unowned actions do not happen.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Getting back a chronological account of the meeting. Nobody wants the narrative; they want what was decided and what they now owe. Ask for the structure explicitly.</li></ul></div></div>
+    
+  </div>
+</details>
+
+<details class="piece" data-area="Admin and email">
+  <summary><span class="pid">A-08</span><span class="ptitle">A skill that writes your expense justifications</span><span class="pone">The business-purpose paragraph on every Concur line, written by something that already knows your funds, your travel and the wording your approver accepts.</span><span class="tags"><span class="tg">Admin and email</span><span class="tg lvl">Build</span></span></summary>
+  <div class="body">
+    <p class="when"><b>When to use it.</b> After any trip with more than three expense lines. Build the skill once, on the trip you are already dreading; every trip after that costs you the receipts and nothing else.</p>
+    <div class="ba"><div class="bapanel"><span class="balabel">What you get by default</span><p>“Dinner with colleagues. $212.” — returned by your approver nine days later with a request for detail you will by then have forgotten.</p></div><div class="bapanel after"><span class="balabel">What you are after</span><p>Who was at the table and their affiliations, the project it belongs to, what it was for and why it had to be a dinner, in the form your office accepts — drafted in about twenty seconds, from the same facts you already had.</p></div></div>
+    <ol class="steps"><li>Notice why this is a skill and not a prompt. Nothing about the task changes between trips except the receipts: the policy is fixed, your funds are fixed, your approver's objections are fixed. All of that belongs in a file you write once. See S-02 for how to make one.</li><li>Put the actual policy in it, from your own Finance site — receipt thresholds, what needs itemising, what is never reimbursable, what wording your school requires. Do not let a model supply these from memory and do not take them from this page. They are institution-specific and they change.</li><li>Put your standing facts in: your funds and project numbers with a line on what each is for, your usual conferences, your frequent co-attendees and their affiliations, your role. This is the part that turns a ten-minute task into a twenty-second one.</li><li>Put in two or three justifications that were approved without comment, and if you have one, a rejection with the reason. The rejection is worth more than the approvals — it is the only direct evidence of where the line is.</li><li>Then the input each time is genuinely small: the trip, the receipts, who was there. Ask for one paragraph per line item, each answering who, what, where, when and above all why this was necessary for the work.</li><li>Read every line before submitting. You are the one certifying it, and a justification that is fluent and slightly wrong is worse than a terse one that is right.</li></ol>
+    <div class="prompt"><span class="plabel">The prompt</span><pre>Use my expense skill.
+
+Trip: [conference], [city], [dates]. Charge to [fund].
+
+  Flight, $684
+  Hotel, 3 nights, $1,110
+  Conference registration, $750
+  Dinner, $212 — me, [name] ([institution]), [name] ([institution])
+  Taxi airport to hotel, $71
+
+For each line, write the business-purpose justification in the format my office
+accepts. State the research or service purpose, not just the event. For the
+dinner, name the attendees with their affiliations and say what the discussion
+concerned and why it needed to be a meal.
+
+Flag anything that looks as though it will be questioned, and anything where
+my own notes are too thin to support the justification — ask me rather than
+writing something plausible. Do not state a policy limit or a rule unless it is
+in the skill file.</pre></div>
+    <div class="twocol"><div><h4>What to check</h4><ul><li>Every justification has to be true, and you are the one signing it. This is the one place in this library where a confident invention is not an embarrassment but a problem with your name on it.</li><li>Check the attendee names and affiliations yourself. It will get a name slightly wrong with complete composure.</li><li>If it cites a policy rule, confirm that rule is in your skill file and not something it recalled. Policy is the thing it is most fluent and least reliable about.</li><li>Keep the rejections. Every one you add makes the next trip quieter, and they are the only feedback this process gives you.</li></ul></div><div><h4>What goes wrong</h4><ul><li>Letting it invent the business purpose. There is a real difference between writing up a reason you had and generating a reason you did not, and only you know which one is happening.</li><li>Building it as a prompt you paste each time. Then you are re-supplying the policy and the fund numbers on every trip, which is most of the work you were trying to remove.</li><li>Leaving the policy out and hoping. It will produce a justification referencing a threshold that does not apply at your institution, and it will do so in a tone of complete authority.</li><li>Submitting without reading. Twenty seconds of drafting does not buy you out of certifying what you submit.</li></ul></div></div>
+    
+  </div>
+</details>
+
+</div></div></section>
+
+<script>
+  (function () {
+    var SLUGS = {"foundations": "AI foundations", "basics": "AI foundations", "ai": "AI foundations", "setup": "Setting up", "setting-up": "Setting up", "research": "Research", "teaching": "Teaching", "career": "Career", "managing-your-career": "Career", "admin": "Admin and email", "email": "Admin and email", "rest": "Admin and email"};
+    // Theme toggle. Three states, cycled in the order a reader expects: whatever
+    // the system says, then the other one, then back to following the system.
+    var tbtn = document.getElementById('themetoggle');
+    if (tbtn) {
+      var root = document.documentElement;
+      function systemDark() {
+        return window.matchMedia
+          && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function label() {
+        var set = root.getAttribute('data-theme');
+        tbtn.textContent = set ? (set === 'dark' ? 'Dark' : 'Light') : 'Auto';
+        tbtn.setAttribute('aria-label',
+          'Colour theme: ' + tbtn.textContent + '. Click to change.');
+      }
+      tbtn.addEventListener('click', function () {
+        var set = root.getAttribute('data-theme');
+        var next = !set ? (systemDark() ? 'light' : 'dark') : (set === 'dark' ? 'light' : 'dark');
+        // Cycling back to Auto once you have been through both.
+        if (set && ((systemDark() && set === 'dark') || (!systemDark() && set === 'light'))) {
+          next = null;
+        }
+        if (next) { root.setAttribute('data-theme', next); }
+        else { root.removeAttribute('data-theme'); }
+        try {
+          if (next) { localStorage.setItem('howto-theme', next); }
+          else { localStorage.removeItem('howto-theme'); }
+        } catch (err) {}
+        label();
+      });
+      label();
+    }
+
+    var btns = [].slice.call(document.querySelectorAll('.fgroup button'));
+    var items = [].slice.call(document.querySelectorAll('.piece'));
+
+    function apply(f, push) {
+      btns.forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-f') === f)); });
+      items.forEach(function (it) {
+        var show = (f === 'all') || (it.getAttribute('data-area') === f);
+        if (show) { it.removeAttribute('data-hidden'); }
+        else { it.setAttribute('data-hidden', ''); it.open = false; }
+      });
+      if (push && window.history && history.replaceState) {
+        var q = (f === 'all') ? location.pathname
+              : location.pathname + '?area=' + encodeURIComponent(f);
+        try { history.replaceState(null, '', q); } catch (err) {}
+      }
+    }
+
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-f'), true); });
+    });
+
+    // Deep link: ?area=research, ?area=Setting%20up, #research — all land filtered.
+    function resolve(raw) {
+      if (!raw) { return null; }
+      var v = decodeURIComponent(String(raw)).trim();
+      var exact = btns.filter(function (b) {
+        return b.getAttribute('data-f').toLowerCase() === v.toLowerCase();
+      })[0];
+      if (exact) { return exact.getAttribute('data-f'); }
+      var key = v.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      return SLUGS[key] || null;
+    }
+
+    var params = new URLSearchParams(location.search);
+    var want = resolve(params.get('area') || params.get('lane'))
+            || resolve(location.hash.replace(/^#/, ''));
+    if (want) {
+      apply(want, false);
+      var head = document.querySelector('.fgroup');
+      if (head && head.scrollIntoView) { head.scrollIntoView({ block: 'start' }); }
+    }
+  })();
+</script>
+
+
+</body>
+</html>

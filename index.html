@@ -1,0 +1,492 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><title>Faculty Development Front Door</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="brand.css">
+<style>
+  :root {
+    --text: "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk Text", Archivo,
+            "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --display: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", Archivo,
+               "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .masthead h1, h2, .lane h3, .tier .tname, .lanehead { font-weight: 600; letter-spacing: -0.015em; }
+
+  .masthead h1 { font-size: clamp(2.25rem, 6vw, 4.25rem); line-height: 1.02; }
+  .runhead { align-items: center; }
+  .runhead .themewrap { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
+  .themetoggle { font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--muted); background: none; cursor: pointer;
+    border: 1px solid var(--rule); padding: 0.1875rem 0.5rem; }
+  .themetoggle:hover { color: var(--link); border-color: var(--tint-line); }
+  .themetoggle:focus-visible { outline: 2px solid var(--cbs-blue); outline-offset: 2px; }
+  .logo { display: block; line-height: 0; }
+  .logo img { display: block; height: 2rem; width: auto; }
+  .logo .logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .logo .logo-light { display: none; }
+    :root:not([data-theme="light"]) .logo .logo-dark { display: block; }
+  }
+  :root[data-theme="dark"] .logo .logo-light { display: none; }
+  :root[data-theme="dark"] .logo .logo-dark { display: block; }
+  @media (max-width: 34rem) { .logo img { height: 1.5rem; } }
+
+  .setup {
+    margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--invert-rule);
+  }
+  .setup .label { color: var(--cbs-blue); margin-bottom: 0.5rem; }
+  .setup h3 {
+    font-family: var(--display); font-size: 1.25rem; font-weight: 600;
+    letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 1.5rem; color: var(--invert-ink);
+  }
+  .setuplist {
+    list-style: none; margin: 0; padding: 0; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2rem;
+  }
+  .setuplist li {
+    display: grid; grid-template-columns: 1.75rem 1fr; align-items: baseline;
+  }
+  .setuplist .snum {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--cbs-blue); font-variant-numeric: tabular-nums;
+  }
+  .setuplist .stitle {
+    font-size: 14px; font-weight: 700; line-height: 1.25; color: var(--invert-ink);
+  }
+  .setuplist .sdesc {
+    grid-column: 2; font-size: 13px; line-height: 1.4;
+    color: var(--invert-soft); margin-top: 0.3125rem;
+  }
+  .setuplist .sfoot {
+    grid-column: 2; margin-top: 0.625rem; display: flex; gap: 0.5rem; align-items: center;
+    font-size: 13px; color: var(--invert-soft);
+  }
+
+  .twoup { margin-top: 0; }
+
+  .featured {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.75rem;
+    align-items: center; background: var(--surface); border-top: 3px solid var(--mark);
+    padding: 1.5rem; margin-top: 2.75rem;
+  }
+  .featured .ftext h3 {
+    font-family: var(--display); font-size: clamp(1.25rem, 2.4vw, 1.625rem); font-weight: 600;
+    letter-spacing: -0.015em; line-height: 1.15; margin: 0.5rem 0 0.5rem;
+  }
+  .featured .ftext p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .featured .foot { display: block; margin-top: 0.875rem; }
+  .thumb-lg .play { width: 3.5rem; height: 3.5rem; border-width: 3px; }
+  .thumb-lg .play::after {
+    border-left-width: 1rem; border-top-width: 0.625rem; border-bottom-width: 0.625rem;
+  }
+  .thumb-lg .dur { font-size: 12px; right: 0.5rem; bottom: 0.5rem; padding: 0.1875rem 0.4375rem; }
+  @media (max-width: 52rem) { .featured { grid-template-columns: 1fr; padding: 1.25rem; } }
+
+  .startgrid { border-top: 0; gap: 1.75rem 1.25rem;
+               grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+  .startgrid article { padding: 0 0 0.25rem; border-bottom: 0; gap: 0.5rem; }
+  .startgrid p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--invert-soft); }
+  .startgrid h3 { font-size: 15px; }
+  .startgrid .seq { margin-top: 0.25rem; }
+  .thumb { position: relative; display: block; line-height: 0; background: var(--blue-80); }
+  .thumb svg { width: 100%; height: auto; display: block; }
+  .thumb .play {
+    position: absolute; left: 50%; top: 50%; width: 2.5rem; height: 2.5rem;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    background: rgba(0, 34, 48, 0.72); border: 2px solid var(--white);
+  }
+  .thumb .play::after {
+    content: ""; position: absolute; left: 56%; top: 50%; transform: translate(-50%, -50%);
+    border-left: 0.7rem solid var(--white); border-top: 0.45rem solid transparent;
+    border-bottom: 0.45rem solid transparent;
+  }
+  .thumb .dur {
+    position: absolute; right: 0.375rem; bottom: 0.375rem; line-height: 1.2;
+    background: rgba(0, 34, 48, 0.88); color: var(--white); font-size: 11px; font-weight: 700;
+    padding: 0.125rem 0.3125rem; font-variant-numeric: tabular-nums;
+  }
+</style>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('howto-theme');
+    if (t === 'light' || t === 'dark') {
+      document.documentElement.setAttribute('data-theme', t);
+    }
+  } catch (err) {}
+})();
+</script>
+
+<div class="draft">
+  <div class="wrap">
+    <p class="label">Draft</p>
+    <p>A mockup to argue about, not a live page. Nothing here is scheduled, none of the videos exist, and no center has agreed to any of it yet.</p>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="runhead">
+      <span class="logo">
+        <img class="logo-light" src="cbs-logo.png" width="1200" height="131"
+             alt="Columbia Business School">
+        <img class="logo-dark" src="cbs-logo-inverse.png" width="1200" height="131"
+             alt="" aria-hidden="true">
+      </span>
+      <span class="themewrap"><p class="label">Draft front door</p><button type="button" class="themetoggle" id="themetoggle" aria-label="Switch colour theme">Theme</button></span>
+    </div>
+    <h1>Redesigning the Work of Higher Ed</h1>
+  </div>
+</header>
+
+
+
+<section>
+  <div class="wrap">
+    <div class="sechead">
+      <p class="label">Four lanes</p>
+      <h2><span class="dash">&mdash;</span>Pick the lane you want help with</h2>
+      <p class="sectionnote">How to use AI across all aspects of your work: doing research, teaching, managing your career, and being more efficient. Each lane opens the full catalog.</p>
+    </div>
+    <div class="lanes">
+      <a class="lane" href="howto.html?lane=research">
+        <h3>Research</h3>
+        <p>Agents that build your Qualtrics file from a study design, scrape data from sources with no API, write and debug your analysis code, and give you a referee-style critique of a draft before you submit it. Alongside literature search and citation checking, and the parts that aren&rsquo;t new: funding and grants, journal strategy, replication, coauthors.</p>
+        <span class="tally">10 sessions &middot; 16 videos &middot; 1:1 help</span>
+        <span class="go">See the research sessions &rarr;</span>
+      </a>
+      <a class="lane" href="howto.html?lane=teaching">
+        <h3>Teaching</h3>
+        <p>Redesigning assessments for a world where students have AI, course prep that takes an evening instead of a weekend, building a tutor for your own course, and reading your evaluations. Alongside case discussion, course design, and exec ed versus MBA.</p>
+        <span class="tally">8 sessions &middot; 11 videos &middot; 1:1 help</span>
+        <span class="go">See the teaching sessions &rarr;</span>
+      </a>
+      <a class="lane" href="howto.html?lane=career">
+        <h3>Managing your career</h3>
+        <p>Assembling the tenure case, drafting letters of recommendation, preparing for a promotion conversation, and getting ready to talk to reporters. Alongside advising PhD students, mentoring, and running a division.</p>
+        <span class="tally">7 sessions &middot; cohorts &middot; 1:1 help</span>
+        <span class="go">See the career sessions &rarr;</span>
+      </a>
+      <a class="lane" href="howto.html?lane=rest">
+        <h3>Admin and email</h3>
+        <p>Email, committee packets, meeting notes, and fifteen years of PDFs you can&rsquo;t find anything in. The administrative work that fills your week without being the reason you took the job.</p>
+        <span class="tally">6 sessions &middot; 10 videos &middot; 1:1 help</span>
+        <span class="go">See those sessions &rarr;</span>
+      </a>
+    </div>
+    <p class="crossnav">
+      <a href="howto.html">Browse everything &mdash; 35 sessions and 47 videos, searchable &rarr;</a>
+    </p>
+    <div class="featured">
+      <span class="thumb thumb-lg">
+        <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false"><rect width="320" height="180" fill="#00435F"/><path d="M0 26C110 26 150 90 252 90" fill="none" stroke="#2FB3EA" stroke-width="5" opacity=".9"/><path d="M0 72C120 72 176 90 252 90" fill="none" stroke="#2FB3EA" stroke-width="5" opacity=".7"/><path d="M0 108C120 108 176 90 252 90" fill="none" stroke="#6BCCF5" stroke-width="5" opacity=".7"/><path d="M0 154C110 154 150 90 252 90" fill="none" stroke="#6BCCF5" stroke-width="5" opacity=".9"/><rect x="6" y="18" width="15" height="15" fill="#6BCCF5"/><rect x="6" y="64" width="15" height="15" fill="#6BCCF5"/><rect x="6" y="100" width="15" height="15" fill="#2FB3EA"/><rect x="6" y="146" width="15" height="15" fill="#2FB3EA"/><circle cx="252" cy="90" r="17" fill="#009BDB"/><circle cx="252" cy="90" r="29" fill="none" stroke="#6BCCF5" stroke-width="3" opacity=".55"/></svg>
+        <span class="play" aria-hidden="true"></span>
+        <span class="dur">3 min</span>
+      </span>
+      <div class="ftext">
+        <p class="label">Featured</p>
+        <h3>What we&rsquo;re doing and why</h3>
+        <p>Three minutes on what this page is, who it is for, and what the School is committing to. Worth watching before you pick a lane.</p>
+        <span class="foot"><span class="m m-build">We make</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="starthere">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="label">Worth mastering</p>
+      <h2><span class="dash">&mdash;</span>AI basics that are worth mastering</h2>
+      <p class="sectionnote">These are the ideas that decide whether AI is a novelty or a change in how you work. Each one is short, and you can watch them at your desk without signing up for anything. Some already exist &mdash; free, from the tool vendors &mdash; so we link those. The rest we make ourselves, because nobody outside a business school is going to film a video about a referee report.</p>
+    </div>
+    <div class="startgrid">
+      <article>
+        <span class="thumb">
+          <svg viewBox="0 0 200 128" aria-hidden="true" focusable="false"><rect width="200" height="128" fill="#00435F"/><path d="M100 24a40 40 0 1 1-40 40" fill="none" stroke="#2FB3EA" stroke-width="7"/><circle cx="100" cy="24" r="9" fill="#6BCCF5"/></svg>
+          <span class="play" aria-hidden="true"></span>
+          <span class="dur">6 min</span>
+        </span>
+        <span class="seq">01</span>
+        <h3>What an agent actually is</h3>
+        <p>The difference between something that answers you and something that goes away, does the work, and comes back with it.</p>
+        <span class="foot"><span class="m m-link">Link</span></span>
+      </article>
+      <article>
+        <span class="thumb">
+          <svg viewBox="0 0 200 128" aria-hidden="true" focusable="false"><rect width="200" height="128" fill="#00435F"/><rect x="34" y="30" width="64" height="44" fill="none" stroke="#6BCCF5" stroke-width="6"/><rect x="86" y="54" width="74" height="50" fill="#009BDB"/><path d="M104 70l-12 9 12 9M142 70l12 9-12 9" fill="none" stroke="#002230" stroke-width="5"/></svg>
+          <span class="play" aria-hidden="true"></span>
+          <span class="dur">8 min</span>
+        </span>
+        <span class="seq">02</span>
+        <h3>Chat versus code</h3>
+        <p>The same model in a chat window, and with access to your files and a terminal, are not the same tool. Most of the value is in the second one.</p>
+        <span class="foot"><span class="m m-build">We make</span></span>
+      </article>
+      <article>
+        <span class="thumb">
+          <svg viewBox="0 0 200 128" aria-hidden="true" focusable="false"><rect width="200" height="128" fill="#00435F"/><path d="M40 86l60-28 60 28-60 28z" fill="#006088"/><path d="M40 64l60-28 60 28" fill="none" stroke="#009BDB" stroke-width="6"/><path d="M40 42l60-28 60 28" fill="none" stroke="#009BDB" stroke-width="6" opacity=".5"/></svg>
+          <span class="play" aria-hidden="true"></span>
+          <span class="dur">6 min</span>
+        </span>
+        <span class="seq">03</span>
+        <h3>Context: projects, files, and not re-explaining yourself</h3>
+        <p>Set it up once so it already knows your course, your data and how you write.</p>
+        <span class="foot"><span class="m m-link">Link</span></span>
+      </article>
+      <article>
+        <span class="thumb">
+          <svg viewBox="0 0 200 128" aria-hidden="true" focusable="false"><rect width="200" height="128" fill="#00435F"/><path d="M100 20l50 20v34c0 28-22 45-50 54-28-9-50-26-50-54V40z" fill="none" stroke="#2FB3EA" stroke-width="7"/><path d="M78 72l16 16 30-32" fill="none" stroke="#009BDB" stroke-width="8" stroke-linecap="square"/></svg>
+          <span class="play" aria-hidden="true"></span>
+          <span class="dur">7 min</span>
+        </span>
+        <span class="seq">04</span>
+        <h3>What you can put in, and where</h3>
+        <p>Licensing, data agreements, student records, unpublished data. What is fine, what needs care, and what never goes in.</p>
+        <span class="foot"><span class="m m-build">We make</span></span>
+      </article>
+      <article>
+        <span class="thumb">
+          <svg viewBox="0 0 200 128" aria-hidden="true" focusable="false"><rect width="200" height="128" fill="#00435F"/><circle cx="88" cy="62" r="34" fill="none" stroke="#6BCCF5" stroke-width="7"/><path d="M112 86l30 30" stroke="#6BCCF5" stroke-width="9" stroke-linecap="square"/><path d="M74 62l10 10 20-22" fill="none" stroke="#2FB3EA" stroke-width="7" stroke-linecap="square"/></svg>
+          <span class="play" aria-hidden="true"></span>
+          <span class="dur">7 min</span>
+        </span>
+        <span class="seq">05</span>
+        <h3>Checking the work</h3>
+        <p>Where it is reliable and where it is not, and how to verify a citation or a number before it ends up in a paper.</p>
+        <span class="foot"><span class="m m-build">We make</span></span>
+      </article>
+    </div>
+    <p class="starttotal">About 35 minutes total. No sign-up, nothing to install, and it&rsquo;s public &mdash; so you can send it to a candidate.</p>
+    <div class="setup">
+      <p class="label">Setting up</p>
+      <h3>Three things to do once</h3>
+      <ol class="setuplist">
+        <li>
+          <span class="snum">01</span>
+          <span class="stitle">Write a skill: tell it once how you want things done</span>
+          <span class="sdesc">Turn a correction you keep repeating into a file it reads every time, so you stop starting from scratch.</span>
+          <span class="sfoot"><span class="m m-build">We make</span> Short</span>
+        </li>
+        <li>
+          <span class="snum">02</span>
+          <span class="stitle">Install an editor and find your files</span>
+          <span class="sdesc">Open a project folder, see what changed in a file. Without this, chat versus code stays abstract.</span>
+          <span class="sfoot"><span class="m m-build">We make</span> Short</span>
+        </li>
+        <li>
+          <span class="snum">03</span>
+          <span class="stitle">Put a page on the web</span>
+          <span class="sdesc">A course page, a personal site, or replication materials at a public address, free.</span>
+          <span class="sfoot"><span class="m m-build">We make</span> Short</span>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sechead">
+      <p class="label">Next 60 days</p>
+      <h2><span class="dash">&mdash;</span>What&rsquo;s coming up</h2>
+      <p class="sectionnote">Everything the centers are running, in one list, whoever&rsquo;s hosting it.</p>
+    </div>
+    <div class="events">
+      <div class="event">
+        <span class="when">Example</span>
+        <span class="what"><b>What we&rsquo;re doing and why</b><em>Plenary &middot; everyone welcome &middot; no sign-up</em></span>
+        <span class="host">Dean&rsquo;s Office</span>
+      </div>
+      <div class="event">
+        <span class="when">Example</span>
+        <span class="what"><b>Putting together your tenure case</b><em>Workshop &middot; pre-tenure faculty</em></span>
+        <span class="host">Vice Dean for Faculty</span>
+      </div>
+      <div class="event">
+        <span class="when">Example</span>
+        <span class="what"><b>What can I put into a model, and where?</b><em>Workshop &middot; licensing, data agreements, what never goes in</em></span>
+        <span class="host">Dean&rsquo;s Office</span>
+      </div>
+      <div class="event">
+        <span class="when">Example</span>
+        <span class="what"><b>Get data and clean it</b><em>Hands-on &middot; cap 20 &middot; bring a laptop, set it up beforehand</em></span>
+        <span class="host">Research office</span>
+      </div>
+      <div class="event">
+        <span class="when">Example</span>
+        <span class="what"><b>Faculty Development Day</b><em>Half day &middot; all the centers on one agenda &middot; faculty presenting to faculty</em></span>
+        <span class="host">Samberg</span>
+      </div>
+    </div>
+    <p class="buildnote"><b>Note for whoever builds this.</b> This list should pull from the central events calendar, not be a page somebody updates by hand. If we get that part wrong the page is out of date by spring and everyone stops trusting it.</p>
+  </div>
+</section>
+
+<section class="tutors">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="label">One-on-one</p>
+      <h2><span class="dash">&mdash;</span>Book somebody to sit with you</h2>
+      <p class="sectionnote">Sit down with somebody who can help you. Drop in during open hours, book a one-on-one with one of our experts, or pair with a student for a term. This is for the hands-on material &mdash; for career and promotion questions you want a mentor, not a tutor.</p>
+    </div>
+    <div class="tiers" role="group" aria-label="Choose a support tier">
+      <button type="button" class="tier" data-tier="clinic" aria-pressed="true">
+        <span class="tname">Drop-in</span>
+        <span class="tmeta">No appointment &middot; weekly</span>
+        <span class="tdesc">Fixed hours, fixed room. For &ldquo;I&rsquo;m stuck on one thing and it&rsquo;s probably five minutes.&rdquo;</span>
+      </button>
+      <button type="button" class="tier" data-tier="onetoone" aria-pressed="false">
+        <span class="tname">Booked 1:1</span>
+        <span class="tmeta">45 min &middot; by appointment</span>
+        <span class="tdesc">For a specific project. Tell us what you&rsquo;re trying to do beforehand so we don&rsquo;t spend the session figuring that out.</span>
+      </button>
+      <button type="button" class="tier" data-tier="pairing" aria-pressed="false">
+        <span class="tname">Semester pairing</span>
+        <span class="tmeta">A term &middot; limited spots</span>
+        <span class="tdesc">Paired with a doctoral or engineering student to build something real. For when a workshop isn&rsquo;t enough.</span>
+      </button>
+    </div>
+
+    <form class="intake" id="intake">
+      <p class="label">Intake &mdash; <span id="tierLabel">drop-in</span></p>
+      <div class="field">
+        <label for="track">Which part of the job?</label>
+        <select id="track">
+          <option>Research &mdash; data, code, literature, revisions</option>
+          <option>The rest of the job &mdash; letters, email, packets, files</option>
+          <option>Teaching &mdash; assessment, tutors, course prep</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="goal">What are you trying to do?</label>
+        <textarea id="goal" rows="2" placeholder="One sentence is plenty."></textarea>
+      </div>
+      <div class="field">
+        <label for="tried">What have you tried so far?</label>
+        <textarea id="tried" rows="2" placeholder="&ldquo;Nothing&rdquo; is a perfectly good answer."></textarea>
+      </div>
+      <button type="submit" class="book">Request a session</button>
+      <p class="mockmsg" id="intakeMsg">Two questions, because somebody who knows the problem in advance doesn&rsquo;t spend your 45 minutes discovering it.</p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sechead">
+      <p class="label">Two asks</p>
+      <h2><span class="dash">&mdash;</span>Tell us what you&rsquo;re running, or what&rsquo;s missing</h2>
+    </div>
+
+    <div class="twoup">
+      <div class="ask">
+        <h3>Running something? Send it to us.</h3>
+        <p>Any center, any format, AI or not. It shows up here and in the monthly email. You keep your own page, your own branding and your own list &mdash; this doesn&rsquo;t take anything away from you.</p>
+      </div>
+      <div class="ask">
+        <h3>Want something that isn&rsquo;t here? Ask.</h3>
+        <p>If three people ask for the same thing we&rsquo;ll build it. That&rsquo;s also how we decide which videos to make next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="partners">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="label">Who runs what</p>
+      <h2><span class="dash">&mdash;</span>The centers behind this</h2>
+      <p class="sectionnote">Each one runs its own stuff. One line on what it actually gives you &mdash; not a logo and a link, because &ldquo;I didn&rsquo;t know that was for me&rdquo; is the whole problem we&rsquo;re trying to fix.</p>
+    </div>
+    <div class="partnerlist">
+      <div class="partner">
+        <span class="pname">Samberg Institute</span>
+        <p class="poffer">Teaching craft &mdash; case discussion, course design, the classroom stuff &mdash; and they host Faculty Development Day, the half day where all the centers run one agenda instead of competing for your calendar all year. <span class="flag">(Confirm the scope with Samberg.)</span></p>
+      </div>
+      <div class="partner">
+        <span class="pname">Office of the Vice Dean for Faculty</span>
+        <p class="poffer">Promotion and tenure, mentoring, and the career-stage programming. Probably the right long-term home for this page, since it&rsquo;s the only office that already covers the whole faculty. <span class="flag">(Confirm.)</span></p>
+      </div>
+      <div class="partner">
+        <span class="pname">AI in Business Initiative</span>
+        <p class="poffer">The AI programming, and the Build Lab sits here. <a href="https://business.columbia.edu/ai-in-business/about">What the initiative does</a> <span class="flag">(Need a line on what&rsquo;s specifically for faculty.)</span></p>
+      </div>
+      <div class="partner">
+        <span class="pname">Build Lab</span>
+        <p class="poffer">Right now the public description is about student founders building MVPs with engineering students. If there&rsquo;s something here for faculty we need one plain sentence saying what it is &mdash; otherwise nobody&rsquo;s going to try it, which is exactly the problem.</p>
+      </div>
+      <div class="partner">
+        <span class="pname">Research office</span>
+        <p class="poffer">Data access, computing, funding support, and most of the research sessions above. <span class="flag">(We still need the right unit name &mdash; a lot of the sessions are parked against this one.)</span></p>
+      </div>
+      <div class="partner">
+        <span class="pname">Libraries</span>
+        <p class="poffer">Subject librarians who do literature search for a living and already field &ldquo;can I trust this citation&rdquo; questions. Half the lit-search session is really theirs. <span class="flag">(Not originally on our list &mdash; worth bringing in.)</span></p>
+      </div>
+      <div class="partner">
+        <span class="pname">Columbia CTL</span>
+        <p class="poffer">The university-wide teaching center, open to all Columbia faculty, with a teaching-with-AI FAQ and an annual forum. Worth knowing about so we&rsquo;re not duplicating them. <a href="https://ctl.columbia.edu/">ctl.columbia.edu</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var tierLabels = { clinic: "drop-in", onetoone: "booked 1:1, 45 minutes",
+                       pairing: "semester pairing" };
+    var tierButtons = [].slice.call(document.querySelectorAll(".tier"));
+    var tierLabel = document.getElementById("tierLabel");
+    tierButtons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        tierButtons.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        tierLabel.textContent = tierLabels[b.getAttribute("data-tier")] || "";
+      });
+    });
+    document.getElementById("intake").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("intakeMsg").textContent =
+        "This is a mockup, so nothing got sent. On the real page this would go to whoever's " +
+        "running tutoring that term, and the log of what people ask for is how we'd decide " +
+        "which videos to make next.";
+    });
+  })();
+</script>
+
+<script>
+  // Shared with the How to library through the same localStorage key, so a reader
+  // who picks a theme on one page keeps it on the other.
+  (function () {
+    var tbtn = document.getElementById('themetoggle');
+    if (!tbtn) { return; }
+    var root = document.documentElement;
+    function systemDark() {
+      return window.matchMedia
+        && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    function label() {
+      var set = root.getAttribute('data-theme');
+      tbtn.textContent = set ? (set === 'dark' ? 'Dark' : 'Light') : 'Auto';
+      tbtn.setAttribute('aria-label',
+        'Colour theme: ' + tbtn.textContent + '. Click to change.');
+    }
+    tbtn.addEventListener('click', function () {
+      var set = root.getAttribute('data-theme');
+      var next = !set ? (systemDark() ? 'light' : 'dark') : (set === 'dark' ? 'light' : 'dark');
+      if (set && ((systemDark() && set === 'dark') || (!systemDark() && set === 'light'))) {
+        next = null;
+      }
+      if (next) { root.setAttribute('data-theme', next); }
+      else { root.removeAttribute('data-theme'); }
+      try {
+        if (next) { localStorage.setItem('howto-theme', next); }
+        else { localStorage.removeItem('howto-theme'); }
+      } catch (err) {}
+      label();
+    });
+    label();
+  })();
+</script>
+</body></html>
